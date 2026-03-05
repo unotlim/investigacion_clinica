@@ -1,0 +1,15 @@
+---
+title: "Anatomía y Fisiología de la Investigación"
+subtitle: "De la Pregunta a la Inferencia: Un enfoque clínico"
+listing:
+  contents: capsulas
+  type: grid
+  sort: "date desc"
+  categories: true
+---
+
+Bienvenidos a este repositorio de cápsulas metodológicas basadas en el marco de Browner et al. (2022). Aquí exploramos cómo la **anatomía** (el diseño) sostiene la **fisiología** (la validez) de un estudio.
+
+Cita
+
+Browner, Warren, S. et al. Diseño de investigaciones clínicas. Available from: VitalSource Bookshelf, (5th Edition). Wolters Kluwer Health, 2022.

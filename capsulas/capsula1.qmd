@@ -1,0 +1,193 @@
+---
+title: "Anatomía y Fisiología de la Investigación"
+subtitle: "Diseño de Investigaciones Clínicas"
+author: "Departamento de Ciencias Médicas"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    footer: "Basado en Browner et al. (2022)"
+---
+
+## Introducción
+
+La investigación clínica puede analizarse desde dos perspectivas fundamentales que determinan el éxito de un proyecto:
+
+1.  **Anatomía:** Los elementos tangibles que conforman el plan del estudio.
+2.  **Fisiología:** El funcionamiento del estudio y cómo aporta conclusiones válidas.
+
+El objetivo central es diseñar componentes que hagan el proyecto **viable, eficiente, válido y ético**.
+
+---
+
+## 1. Anatomía de la Investigación
+
+La anatomía se refiere al **plan del estudio**. Incluye los componentes que la investigadora debe diseñar antes de empezar:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+| Componente | Propósito (La pregunta clave) |
+|:---|:---|
+| **Hipótesis de trabajo** | ¿Qué preguntas abordará el estudio? |
+| **Antecedentes** | ¿Por qué son importantes estas preguntas? |
+| **Diseño** | ¿Cómo está estructurado el estudio? |
+| **Participantes** | ¿Quiénes son y cómo se seleccionarán? |
+| **Variables** | ¿Qué mediciones se harán? |
+| **Estadística** | ¿Qué tamaño tiene y cómo se analizará? |
+
+:::
+
+---
+
+## 2. Fisiología de la Investigación
+
+La fisiología explica **cómo funciona** el estudio para mejorar nuestra comprensión del mundo real. Este proceso se basa en dos pilares críticos:
+
+* **Validez Interna:** El grado en que los resultados reflejan lo que realmente ocurrió en el estudio.
+* **Validez Externa:** La fidelidad con la que las conclusiones se aplican a personas ajenas al estudio (generalizabilidad).
+
+---
+
+## El Proceso de Inferencia
+
+Para que un estudio sea útil, se debe recorrer este camino:
+
+1.  **Interpretar:** Pasar de los *Resultados* a las *Conclusiones* (Validez interna).
+2.  **Inferir:** Pasar de las *Conclusiones* a la *Comprensión del mundo real* (Validez externa).
+
+> **Estrategia:** Al planificar, se invierte el proceso: se eligen participantes y mediciones que maximicen la validez antes de implementar.
+
+---
+
+## Evaluación Formativa
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Responde las siguientes preguntas basadas en los conceptos de diseño de investigaciones clínicas de Browner et al.
+
+:::
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+// Pregunta 1
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">1. ¿Cuál de estos elementos NO forma parte de la anatomía (plan tangible) del estudio?</p>`
+viewof q1 = Inputs.radio(
+  ["Hipótesis de trabajo", "Validez interna", "Tamaño de la muestra", "Variables"], 
+  { value: null }
+)
+
+// Pregunta 2
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">2. ¿Cómo se llama al grado en que los resultados reflejan lo ocurrido dentro del estudio?</p>`
+viewof q2 = Inputs.radio(
+  ["Validez Interna", "Validez Externa", "Inferencia"], 
+  { value: null}
+)
+
+// Pregunta 3
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">3. Según el texto, ¿cuál es el objetivo principal al diseñar la fisiología de una investigación?</p>`
+viewof q3 = Inputs.radio(
+  ["Maximizar la validez de las inferencias", "Obtener un tamaño de muestra grande", "Finalizar el estudio rápido"], 
+  {value: null}
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Lógica de respuesta 1
+html`${q1 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 1...</div>` : 
+  q1 === "Validez interna" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - ¡Correcto!</b> La validez interna es parte de la fisiología, no de los componentes tangibles del plan.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - Incorrecto.</b> Este es un elemento tangible (anatomía) del plan de estudio.</div>`}`
+
+// Lógica de respuesta 2
+html`${q2 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 2...</div>` : 
+  q2 === "Validez Interna" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - ¡Correcto!</b> Es el grado en que los resultados reflejan lo que realmente ocurrió en el estudio.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - Incorrecto.</b> La validez externa se refiere a la generalización hacia el mundo real.</div>`}`
+
+// Lógica de respuesta 3
+html`${q3 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 3...</div>` : 
+  q3 === "Maximizar la validez de las inferencias" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - ¡Correcto!</b> El objetivo es reducir errores para maximizar la validez de las inferencias.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - Incorrecto.</b> El fin último es proteger la validez de las inferencias sobre el mundo real.</div>`}`
+```        
+:::
+
+:::
+
+:::
+
+<style>
+
+
+  .observablehq--input {
+    font-size: 0.7em !important;
+  }
+  
+  .observablehq--input div {
+    margin-bottom: 2px !important;
+    line-height: 1.1 !important;
+  }
+  /* Estilos para las cajas de feedback */
+  .feedback {
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    margin-bottom: 20px;
+    border: 1px solid;
+  }
+  .correct {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+  }
+  .incorrect {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+  }
+  /* Ajuste para que las opciones de radio no se amontonen */
+  .observablehq--input div {
+    margin-bottom: 5px;
+  }
+</style>
+
+---
+
+## Resumen del Objetivo
+
+::: {.callout-important}
+## Maximizar la Validez
+El objetivo final de la investigación clínica es reducir al mínimo cualquier error que amenace la validez de las inferencias.
+:::
+
+* Un buen diseño facilita la implementación.
+* Una implementación rigurosa asegura la validez interna.
+* Unas conclusiones sólidas permiten la generalización al mundo real.

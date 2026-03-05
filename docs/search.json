@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "",
+    "text": "Bienvenidos a este repositorio de cápsulas metodológicas basadas en el marco de Browner et al. (2022). Aquí exploramos cómo la anatomía (el diseño) sostiene la fisiología (la validez) de un estudio.\nCita\nBrowner, Warren, S. et al. Diseño de investigaciones clínicas. Available from: VitalSource Bookshelf, (5th Edition). Wolters Kluwer Health, 2022.\n\n\n\n\n\n\n\n\n\n\n\n\nAnatomía y Fisiología de la Investigación\n\n\n\n\n\n\nDepartamento de Ciencias Médicas\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n\nCode\n1 + 1\n\n\n[1] 2"
+  },
+  {
+    "objectID": "capsulas/capsula1.html#introducción",
+    "href": "capsulas/capsula1.html#introducción",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "Introducción",
+    "text": "Introducción\nLa investigación clínica puede analizarse desde dos perspectivas fundamentales que determinan el éxito de un proyecto:\n\nAnatomía: Los elementos tangibles que conforman el plan del estudio.\nFisiología: El funcionamiento del estudio y cómo aporta conclusiones válidas.\n\nEl objetivo central es diseñar componentes que hagan el proyecto viable, eficiente, válido y ético."
+  },
+  {
+    "objectID": "capsulas/capsula1.html#anatomía-de-la-investigación",
+    "href": "capsulas/capsula1.html#anatomía-de-la-investigación",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "1. Anatomía de la Investigación",
+    "text": "1. Anatomía de la Investigación\nLa anatomía se refiere al plan del estudio. Incluye los componentes que la investigadora debe diseñar antes de empezar:\n\n\n\n\nComponente\nPropósito (La pregunta clave)\n\n\n\n\nHipótesis de trabajo\n¿Qué preguntas abordará el estudio?\n\n\nAntecedentes\n¿Por qué son importantes estas preguntas?\n\n\nDiseño\n¿Cómo está estructurado el estudio?\n\n\nParticipantes\n¿Quiénes son y cómo se seleccionarán?\n\n\nVariables\n¿Qué mediciones se harán?\n\n\nEstadística\n¿Qué tamaño tiene y cómo se analizará?"
+  },
+  {
+    "objectID": "capsulas/capsula1.html#fisiología-de-la-investigación",
+    "href": "capsulas/capsula1.html#fisiología-de-la-investigación",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "2. Fisiología de la Investigación",
+    "text": "2. Fisiología de la Investigación\nLa fisiología explica cómo funciona el estudio para mejorar nuestra comprensión del mundo real. Este proceso se basa en dos pilares críticos:\n\nValidez Interna: El grado en que los resultados reflejan lo que realmente ocurrió en el estudio.\nValidez Externa: La fidelidad con la que las conclusiones se aplican a personas ajenas al estudio (generalizabilidad)."
+  },
+  {
+    "objectID": "capsulas/capsula1.html#el-proceso-de-inferencia",
+    "href": "capsulas/capsula1.html#el-proceso-de-inferencia",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "El Proceso de Inferencia",
+    "text": "El Proceso de Inferencia\nPara que un estudio sea útil, se debe recorrer este camino:\n\nInterpretar: Pasar de los Resultados a las Conclusiones (Validez interna).\nInferir: Pasar de las Conclusiones a la Comprensión del mundo real (Validez externa).\n\n\nEstrategia: Al planificar, se invierte el proceso: se eligen participantes y mediciones que maximicen la validez antes de implementar."
+  },
+  {
+    "objectID": "capsulas/capsula1.html#evaluación-formativa",
+    "href": "capsulas/capsula1.html#evaluación-formativa",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "Evaluación Formativa",
+    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas basadas en los conceptos de diseño de investigaciones clínicas de Browner et al.\n\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;1. ¿Cuál de estos elementos NO forma parte de la anatomía (plan tangible) del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1 = Inputs.radio(\n  [\"Hipótesis de trabajo\", \"Validez interna\", \"Tamaño de la muestra\", \"Variables\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;2. ¿Cómo se llama al grado en que los resultados reflejan lo ocurrido dentro del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2 = Inputs.radio(\n  [\"Validez Interna\", \"Validez Externa\", \"Inferencia\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;3. Según el texto, ¿cuál es el objetivo principal al diseñar la fisiología de una investigación?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q3 = Inputs.radio(\n  [\"Maximizar la validez de las inferencias\", \"Obtener un tamaño de muestra grande\", \"Finalizar el estudio rápido\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1 === \"Validez interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; La validez interna es parte de la fisiología, no de los componentes tangibles del plan.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Este es un elemento tangible (anatomía) del plan de estudio.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2 === \"Validez Interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; Es el grado en que los resultados reflejan lo que realmente ocurrió en el estudio.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; La validez externa se refiere a la generalización hacia el mundo real.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q3 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3 === \"Maximizar la validez de las inferencias\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; El objetivo es reducir errores para maximizar la validez de las inferencias.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; El fin último es proteger la validez de las inferencias sobre el mundo real.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula1.html#resumen-del-objetivo",
+    "href": "capsulas/capsula1.html#resumen-del-objetivo",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "Resumen del Objetivo",
+    "text": "Resumen del Objetivo\n\n\n\n\n\n\nMaximizar la Validez\n\n\nEl objetivo final de la investigación clínica es reducir al mínimo cualquier error que amenace la validez de las inferencias.\n\n\n\n\nUn buen diseño facilita la implementación.\nUna implementación rigurosa asegura la validez interna.\nUnas conclusiones sólidas permiten la generalización al mundo real."
+  }
+]

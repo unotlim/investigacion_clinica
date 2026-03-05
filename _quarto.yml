@@ -1,0 +1,23 @@
+project:
+  type: website
+  output-dir: docs  # Útil para publicar en GitHub Pages después
+
+website:
+  title: "Cápsulas de Investigación Clínica"
+  description: "Guía basada en Browner et al. (2022)"
+  
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Resumen"
+        menu:
+          - href: capsulas/capsula1.qmd
+            text: "Resumen de la Anatomía y Fisiología de la Investigación"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true  # Permite ocultar/mostrar código de R
