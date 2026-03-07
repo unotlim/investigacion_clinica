@@ -1,0 +1,144 @@
+---
+title: "Fisiología del Estudio: Inferencia y Errores"
+subtitle: "Diseño de Investigaciones Clínicas"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    footer: "Basado en Browner et al. (2022)"
+---
+
+## Inferencia Causal
+
+Muchos estudios buscan establecer una relación **causa-efecto** para identificar intervenciones que mejoren la salud. 
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+* **El desafío:** Si hallamos una asociación (ej. cafeína y menos demencia), ¿es causal o se debe a una **variable de confusión** (ej. lectura diaria)?.
+* **Objetivo:** Reducir la probabilidad de explicaciones competitivas es el reto principal en diseños observacionales.
+* **Estrategia:** Centrarse en el diseño e implementación previene errores antes de que ocurran.
+:::
+
+
+---
+
+## Tipos de Errores en la Investigación
+
+Reconociendo que ningún estudio es perfecto, debemos distinguir dos tipos de errores para minimizarlos:
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+### 1. Error Aleatorio (Azar)
+* No tiene un patrón predecible y distorsiona mediciones en cualquier dirección.
+* **Solución:** Aumentar el **tamaño de la muestra** aumenta la precisión.
+
+### 2. Error Sistemático (Sesgo)
+* Variación que distorsiona los resultados en una dirección específica.
+* **Solución:** Mejorar la **exactitud** mediante un mejor diseño; aumentar la muestra NO lo corrige.
+:::
+
+---
+
+## Control de Errores
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+| Tipo de Error | Estrategia de Control |
+|:---|:---|
+| **Aleatorio** | Mejorar precisión y aumentar tamaño de muestra. |
+| **Sistemático** | Mejorar exactitud, validez y elegir un mejor diseño. |
+| **Ambos** | Implementar protocolos de control de calidad. |
+
+> **Dato Clave:** El error de medición puede ser tanto aleatorio (variación en respuestas repetidas) como sistemático (preguntas mal formuladas).
+:::
+
+---
+
+## El "Contrato" del Investigador
+
+Diseñar un estudio es como negociar un contrato sindical.
+
+::: {style="font-size: 0.7em; margin-top: 20px;"}
+* **Las Concesiones:** Se debe equilibrar la **validez** (ideal) con la **viabilidad** (realidad).
+* **El Paso Vital:** Una vez formulado el plan, hay que decidir si el estudio *vale la pena* ser realizado tal cual se diseñó.
+* **Resiliencia:** La presteza esta en rechazar ideas que no funcionan y pasar a otras mejores.
+:::
+
+
+---
+
+## Evaluación Formativa
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+Responde sobre el control de errores según Browner et al.
+:::
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Pregunta 1
+html`<p style="font-weight: bold; margin-bottom: 2px;">1. ¿Qué efecto tiene aumentar el tamaño de la muestra sobre el error sistemático?</p>`
+viewof q1 = Inputs.radio(
+  ["Lo reduce proporcionalmente", "Aumenta la exactitud", "No tiene ningún efecto"], 
+  { value: null }
+)
+
+// Pregunta 2
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">2. ¿Cuál es la principal técnica para disminuir la influencia del error aleatorio?</p>`
+viewof q2 = Inputs.radio(
+  ["Eliminar el sesgo de selección", "Aumentar el tamaño de la muestra", "Cambiar la hipótesis de trabajo"], 
+  { value: null}
+)
+
+// Pregunta 3
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">3. Según la analogía del contrato, ¿cuál es el paso que a veces se omite por error?</p>`
+viewof q3 = Inputs.radio(
+  ["Escribir la hipótesis", "Decidir si vale la pena llevar a cabo el estudio diseñado", "Analizar los datos recolectados"], 
+  { value: null}
+)
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.6em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Feedback Q1
+html`${q1 === null ? html`<i>Esperando Q1...</i>` : q1 === "No tiene ningún efecto" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;"><b>Q1 Correcto:</b> El sesgo solo se corrige con mejor diseño, no con más participantes.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;"><b>Q1 Incorrecto.</b> El error sistemático es independiente del tamaño muestral.</div>`}`
+
+// Feedback Q2
+html`${q2 === null ? html`<div style="margin-top:10px;"><i>Esperando Q2...</i></div>` : q2 === "Aumentar el tamaño de la muestra" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Correcto:</b> Esto aumenta la precisión al reducir la variabilidad por azar.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Incorrecto.</b></div>`}`
+
+// Feedback Q3
+html`${q3 === null ? html`<div style="margin-top:10px;"><i>Esperando Q3...</i></div>` : q3 === "Decidir si vale la pena llevar a cabo el estudio diseñado" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Correcto:</b> Es fundamental evaluar la viabilidad y fiabilidad antes de empezar.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Incorrecto.</b></div>`}`
+```
+:::
+
+:::
+
+:::
+
+## Conclusión Final
+
+La validez de una investigación no depende de la ausencia total de errores (imposible), sino de que estos sean aceptables y no invaliden las conclusiones.
+
+La **Precisión** combate el azar.
+
+La **Exactitud** combate el sesgo.
+

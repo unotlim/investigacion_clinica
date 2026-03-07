@@ -1,7 +1,7 @@
 ---
 title: "Anatomía y Fisiología de la Investigación"
 subtitle: "Diseño de Investigaciones Clínicas"
-author: "Departamento de Ciencias Médicas"
+author: "Dr Milton Urrutia"
 format: 
   revealjs:
     self-contained: true

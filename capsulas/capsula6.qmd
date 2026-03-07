@@ -1,0 +1,126 @@
+---
+title: "Aplicación Práctica: Estatinas y Riesgo de DM2"
+subtitle: "Anatomía y Fisiología de la Investigación"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    footer: "Basado en conceptos de Browner et al. (2022)"
+---
+
+## 1. La Anatomía del Plan
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+Al diseñar un estudio para evaluar si el uso de estatinas de alta potencia aumenta el riesgo de desarrollar DM2, es fundamental definir primero los componentes tangibles del plan. Identifica en esta propuesta la **hipótesis de trabajo**, la **variable de predicción** (exposición a la droga) y la **variable de valoración** (incidencia de diabetes). Además, reflexiona sobre cómo la selección de los **participantes** y el **diseño** del estudio (sea un ensayo clínico o una cohorte) conforman la estructura básica que permitirá abordar la pregunta de investigación de manera viable y ética.
+:::
+---
+
+## 2. Fisiología, Implementación y Causalidad
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+La fisiología del estudio explica cómo este funciona para transformar una pregunta científica en una conclusión sobre el mundo real. En el caso de las estatinas, debemos preguntarnos si existe una verdadera **relación causa-efecto** o si los resultados están distorsionados por **variables de confusión**, como la obesidad de los sujetos. Una **implementación** rigurosa es crítica: si los investigadores no logran un seguimiento adecuado o cometen **errores sistemáticos** en la medición de la glucemia, la fidelidad del estudio real respecto al plan original se verá comprometida, afectando la capacidad de realizar inferencias válidas.
+:::
+
+
+---
+
+## 3. El Desafío de la Validez
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+Finalmente, el éxito de la investigación depende de equilibrar dos pilares fundamentales: la **validez interna** y la **validez externa**. El estudiante debe evaluar si los resultados reflejan lo que realmente ocurrió dentro de la muestra (**validez interna**), minimizando los **errores aleatorios** mediante un tamaño de muestra suficiente. Al mismo tiempo, debe juzgar la **validez externa** o generalizabilidad: ¿pueden las conclusiones sobre el riesgo de diabetes en este grupo específico de pacientes aplicarse a la población general que consume estatinas en la práctica clínica diaria?.
+:::
+
+---
+
+## Evaluación Formativa: Parte I
+
+::: {style="font-size: 0.45em; margin-top: 10px;"}
+```{ojs}
+//| echo: false
+// Pregunta 1: Anatomía - Variables
+html`<p style="font-weight: bold; margin-bottom: 2px;">1. En este estudio, ¿qué rol cumple el "Desarrollo de Diabetes" en el plan de investigación?</p>`
+viewof q1 = Inputs.radio(
+  ["Variable de predicción", "Variable de valoración (resultado)", "Variable de confusión"], 
+  { value: null }
+)
+
+// Pregunta 2: Anatomía - Diseño
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">2. Para establecer que el uso de estatinas precede al inicio de la diabetes, ¿qué diseño es más robusto?</p>`
+viewof q2 = Inputs.radio(
+  ["Estudio Transversal", "Estudio de Cohorte Prospectivo", "Estudio de Casos y Controles"], 
+  { value: null}
+)
+
+// Pregunta 3: Fisiología - Validez Externa
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">3. Si el estudio solo incluye hombres deportistas de 20-30 años, ¿qué pilar de la fisiología se ve más amenazado?</p>`
+viewof q3 = Inputs.radio(
+  ["Validez Interna", "Validez Externa (Generalizabilidad)", "Error Aleatorio"], 
+  { value: null}
+)
+```
+
+:::
+
+::: {style="font-size: 0.5em;"}
+
+```{ojs}
+//| echo: false
+html`${q1 === "Variable de valoración (resultado)" ? html`<div style="color: #2c7fb8;"><b>Q1 Correcto:</b> Es el resultado o efecto que se mide.</div>` : q1 === null ? "" : html`<div style="color: #a50f15;"><b>Q1 Incorrecto.</b></div>`}`
+html`${q2 === "Estudio de Cohorte Prospectivo" ? html`<div style="color: #2c7fb8;"><b>Q2 Correcto:</b> Permite seguir a los sujetos para asegurar la secuencia temporal.</div>` : q2 === null ? "" : html`<div style="color: #a50f15;"><b>Q2 Incorrecto.</b></div>`}`
+html`${q3 === "Validez Externa (Generalizabilidad)" ? html`<div style="color: #2c7fb8;"><b>Q3 Correcto:</b> La muestra no representaría a la población diana general.</div>` : q3 === null ? "" : html`<div style="color: #a50f15;"><b>Q3 Incorrecto.</b></div>`}`
+```
+
+:::
+
+## Evaluación Formativa: Parte II
+
+::: {style="font-size: 0.45em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Pregunta 4: Fisiología - Error Sistemático
+html`<p style="font-weight: bold; margin-bottom: 2px;">4. Si el glucómetro usado está mal calibrado y marca siempre 10 mg/dL más, ¿qué tipo de error tenemos?</p>`
+viewof q4 = Inputs.radio(
+  ["Error Aleatorio", "Error Sistemático (Sesgo de medición)", "Falta de Potencia"], 
+  { value: null }
+)
+
+// Pregunta 5: Fisiología - Inferencia Causal
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">5. ¿Cómo se llama al fenómeno donde la obesidad causa tanto el uso de estatinas como la diabetes, distorsionando la relación?</p>`
+viewof q5 = Inputs.radio(
+  ["Inferencia Interna", "Efecto Placebo", "Variable de Confusión"], 
+  { value: null}
+)
+
+// Pregunta 6: Anatomía - Estadística
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">6. ¿Qué concepto define la probabilidad de hallar el aumento de riesgo de DM2 si este realmente existe?</p>`
+viewof q6 = Inputs.radio(
+  ["Potencia estadística", "Validez de criterio", "Error sistemático"], 
+  { value: null}
+)
+
+// Pregunta 7: Fisiología - Implementación
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">7. Si los pacientes olvidan reportar su uso de medicación en el cuestionario, ¿qué validez se pierde?</p>`
+viewof q7 = Inputs.radio(
+  ["Validez Externa", "Validez Interna", "Inferencia Causal"], 
+  { value: null}
+)
+```
+
+:::
+
+::: {style="font-size: 0.5em;"}
+
+```{ojs}
+//| echo: false
+html`${q4 === "Error Sistemático (Sesgo de medición)" ? html`<div style="color: #2c7fb8;"><b>Q4 Correcto:</b> Es una distorsión en una dirección específica.</div>` : q4 === null ? "" : html`<div style="color: #a50f15;"><b>Q4 Incorrecto.</b></div>`}`
+html`${q5 === "Variable de Confusión" ? html`<div style="color: #2c7fb8;"><b>Q5 Correcto:</b> Factores externos que influyen en la predicción y el resultado.</div>` : q5 === null ? "" : html`<div style="color: #a50f15;"><b>Q5 Incorrecto.</b></div>`}`
+html`${q6 === "Potencia estadística" ? html`<div style="color: #2c7fb8;"><b>Q6 Correcto:</b> Capacidad de detectar diferencias reales si existen.</div>` : q6 === null ? "" : html`<div style="color: #a50f15;"><b>Q6 Incorrecto.</b></div>`}`
+html`${q7 === "Validez Interna" ? html`<div style="color: #2c7fb8;"><b>Q7 Correcto:</b> Afecta la fidelidad de lo que realmente ocurrió en el estudio.</div>` : q7 === null ? "" : html`<div style="color: #a50f15;"><b>Q7 Incorrecto.</b></div>`}`
+```
+
+:::

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr Milton Urrutia">
+
+<title>Aplicación Práctica: Estatinas y Riesgo de DM2 – Cápsulas de Investigación Clínica</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-029b10fc0dc652dab2ec1ac156c1a037.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Cápsulas de Investigación Clínica</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resumen" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resumen</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resumen">    
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula1.html">
+ <span class="dropdown-text">Resumen de la Anatomía y Fisiología de la Investigación</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-anatomía" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Anatomía</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-anatomía">    
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula2.html">
+ <span class="dropdown-text">Cinco Elementos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula3.html">
+ <span class="dropdown-text">Diseño del Estudio</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fisiología" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Fisiología</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-fisiología">    
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula4.html">
+ <span class="dropdown-text">Función del Diseño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula5.html">
+ <span class="dropdown-text">Inferencia Causal</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-evaluación" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Evaluación</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-evaluación">    
+        <li>
+    <a class="dropdown-item" href="../capsulas/capsula6.html">
+ <span class="dropdown-text">Ejercicio</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#la-anatomía-del-plan" id="toc-la-anatomía-del-plan" class="nav-link active" data-scroll-target="#la-anatomía-del-plan">1. La Anatomía del Plan</a></li>
+  <li><a href="#fisiología-implementación-y-causalidad" id="toc-fisiología-implementación-y-causalidad" class="nav-link" data-scroll-target="#fisiología-implementación-y-causalidad">2. Fisiología, Implementación y Causalidad</a></li>
+  <li><a href="#el-desafío-de-la-validez" id="toc-el-desafío-de-la-validez" class="nav-link" data-scroll-target="#el-desafío-de-la-validez">3. El Desafío de la Validez</a></li>
+  <li><a href="#evaluación-formativa-parte-i" id="toc-evaluación-formativa-parte-i" class="nav-link" data-scroll-target="#evaluación-formativa-parte-i">Evaluación Formativa: Parte I</a></li>
+  <li><a href="#evaluación-formativa-parte-ii" id="toc-evaluación-formativa-parte-ii" class="nav-link" data-scroll-target="#evaluación-formativa-parte-ii">Evaluación Formativa: Parte II</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="capsula6.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Aplicación Práctica: Estatinas y Riesgo de DM2</h1>
+<p class="subtitle lead">Anatomía y Fisiología de la Investigación</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Dr Milton Urrutia </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="la-anatomía-del-plan" class="level2">
+<h2 class="anchored" data-anchor-id="la-anatomía-del-plan">1. La Anatomía del Plan</h2>
+<div style="font-size: 0.75em; margin-top: 20px;">
+<p>Al diseñar un estudio para evaluar si el uso de estatinas de alta potencia aumenta el riesgo de desarrollar DM2, es fundamental definir primero los componentes tangibles del plan. Identifica en esta propuesta la <strong>hipótesis de trabajo</strong>, la <strong>variable de predicción</strong> (exposición a la droga) y la <strong>variable de valoración</strong> (incidencia de diabetes). Además, reflexiona sobre cómo la selección de los <strong>participantes</strong> y el <strong>diseño</strong> del estudio (sea un ensayo clínico o una cohorte) conforman la estructura básica que permitirá abordar la pregunta de investigación de manera viable y ética.</p>
+</div>
+<hr>
+</section>
+<section id="fisiología-implementación-y-causalidad" class="level2">
+<h2 class="anchored" data-anchor-id="fisiología-implementación-y-causalidad">2. Fisiología, Implementación y Causalidad</h2>
+<div style="font-size: 0.75em; margin-top: 20px;">
+<p>La fisiología del estudio explica cómo este funciona para transformar una pregunta científica en una conclusión sobre el mundo real. En el caso de las estatinas, debemos preguntarnos si existe una verdadera <strong>relación causa-efecto</strong> o si los resultados están distorsionados por <strong>variables de confusión</strong>, como la obesidad de los sujetos. Una <strong>implementación</strong> rigurosa es crítica: si los investigadores no logran un seguimiento adecuado o cometen <strong>errores sistemáticos</strong> en la medición de la glucemia, la fidelidad del estudio real respecto al plan original se verá comprometida, afectando la capacidad de realizar inferencias válidas.</p>
+</div>
+<hr>
+</section>
+<section id="el-desafío-de-la-validez" class="level2">
+<h2 class="anchored" data-anchor-id="el-desafío-de-la-validez">3. El Desafío de la Validez</h2>
+<div style="font-size: 0.75em; margin-top: 20px;">
+<p>Finalmente, el éxito de la investigación depende de equilibrar dos pilares fundamentales: la <strong>validez interna</strong> y la <strong>validez externa</strong>. El estudiante debe evaluar si los resultados reflejan lo que realmente ocurrió dentro de la muestra (<strong>validez interna</strong>), minimizando los <strong>errores aleatorios</strong> mediante un tamaño de muestra suficiente. Al mismo tiempo, debe juzgar la <strong>validez externa</strong> o generalizabilidad: ¿pueden las conclusiones sobre el riesgo de diabetes en este grupo específico de pacientes aplicarse a la población general que consume estatinas en la práctica clínica diaria?.</p>
+</div>
+<hr>
+</section>
+<section id="evaluación-formativa-parte-i" class="level2">
+<h2 class="anchored" data-anchor-id="evaluación-formativa-parte-i">Evaluación Formativa: Parte I</h2>
+<div style="font-size: 0.45em; margin-top: 10px;">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="45" data-source-offset="-37"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 44;"><span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-bottom: 2px;"&gt;1. En este estudio, ¿qué rol cumple el "Desarrollo de Diabetes" en el plan de investigación?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="46" data-source-offset="-191"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>viewof q1 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Variable de predicción"</span><span class="op">,</span> <span class="st">"Variable de valoración (resultado)"</span><span class="op">,</span> <span class="st">"Variable de confusión"</span>]<span class="op">,</span> </span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span> }</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co">// Pregunta 2: Anatomía - Diseño</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;"&gt;2. Para establecer que el uso de estatinas precede al inicio de la diabetes, ¿qué diseño es más robusto?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="53" data-source-offset="-555"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 52;"><span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>viewof q2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Estudio Transversal"</span><span class="op">,</span> <span class="st">"Estudio de Cohorte Prospectivo"</span><span class="op">,</span> <span class="st">"Estudio de Casos y Controles"</span>]<span class="op">,</span> </span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span>}</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="co">// Pregunta 3: Fisiología - Validez Externa</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;"&gt;3. Si el estudio solo incluye hombres deportistas de 20-30 años, ¿qué pilar de la fisiología se ve más amenazado?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="60" data-source-offset="-938"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 59;"><span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>viewof q3 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Validez Interna"</span><span class="op">,</span> <span class="st">"Validez Externa (Generalizabilidad)"</span><span class="op">,</span> <span class="st">"Error Aleatorio"</span>]<span class="op">,</span> </span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span>}</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="font-size: 0.5em;">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="72" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 71;"><span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q1 <span class="op">===</span> <span class="st">"Variable de valoración (resultado)"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q1 Correcto:&lt;/b&gt; Es el resultado o efecto que se mide.&lt;/div&gt;`</span> <span class="op">:</span> q1 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q1 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="73" data-source-offset="-239"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q2 <span class="op">===</span> <span class="st">"Estudio de Cohorte Prospectivo"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q2 Correcto:&lt;/b&gt; Permite seguir a los sujetos para asegurar la secuencia temporal.&lt;/div&gt;`</span> <span class="op">:</span> q2 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q2 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="74" data-source-offset="-502"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q3 <span class="op">===</span> <span class="st">"Validez Externa (Generalizabilidad)"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q3 Correcto:&lt;/b&gt; La muestra no representaría a la población diana general.&lt;/div&gt;`</span> <span class="op">:</span> q3 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q3 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="evaluación-formativa-parte-ii" class="level2">
+<h2 class="anchored" data-anchor-id="evaluación-formativa-parte-ii">Evaluación Formativa: Parte II</h2>
+<div style="font-size: 0.45em; margin-top: 10px;">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="86" data-source-offset="-47"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 85;"><span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-bottom: 2px;"&gt;4. Si el glucómetro usado está mal calibrado y marca siempre 10 mg/dL más, ¿qué tipo de error tenemos?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="87" data-source-offset="-211"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 86;"><span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a>viewof q4 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Error Aleatorio"</span><span class="op">,</span> <span class="st">"Error Sistemático (Sesgo de medición)"</span><span class="op">,</span> <span class="st">"Falta de Potencia"</span>]<span class="op">,</span> </span>
+<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span> }</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a><span class="co">// Pregunta 5: Fisiología - Inferencia Causal</span></span>
+<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;"&gt;5. ¿Cómo se llama al fenómeno donde la obesidad causa tanto el uso de estatinas como la diabetes, distorsionando la relación?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="94" data-source-offset="-601"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 93;"><span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>viewof q5 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Inferencia Interna"</span><span class="op">,</span> <span class="st">"Efecto Placebo"</span><span class="op">,</span> <span class="st">"Variable de Confusión"</span>]<span class="op">,</span> </span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span>}</span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a><span class="co">// Pregunta 6: Anatomía - Estadística</span></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;"&gt;6. ¿Qué concepto define la probabilidad de hallar el aumento de riesgo de DM2 si este realmente existe?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="101" data-source-offset="-944"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 100;"><span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a>viewof q6 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Potencia estadística"</span><span class="op">,</span> <span class="st">"Validez de criterio"</span><span class="op">,</span> <span class="st">"Error sistemático"</span>]<span class="op">,</span> </span>
+<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span>}</span>
+<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a><span class="co">// Pregunta 7: Fisiología - Implementación</span></span>
+<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;"&gt;7. Si los pacientes olvidan reportar su uso de medicación en el cuestionario, ¿qué validez se pierde?&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="108" data-source-offset="-1293"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 107;"><span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a>viewof q7 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Validez Externa"</span><span class="op">,</span> <span class="st">"Validez Interna"</span><span class="op">,</span> <span class="st">"Inferencia Causal"</span>]<span class="op">,</span> </span>
+<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">value</span><span class="op">:</span> <span class="kw">null</span>}</span>
+<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="font-size: 0.5em;">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb13" data-startfrom="120" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 119;"><span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q4 <span class="op">===</span> <span class="st">"Error Sistemático (Sesgo de medición)"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q4 Correcto:&lt;/b&gt; Es una distorsión en una dirección específica.&lt;/div&gt;`</span> <span class="op">:</span> q4 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q4 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="121" data-source-offset="-251"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 120;"><span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q5 <span class="op">===</span> <span class="st">"Variable de Confusión"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q5 Correcto:&lt;/b&gt; Factores externos que influyen en la predicción y el resultado.&lt;/div&gt;`</span> <span class="op">:</span> q5 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q5 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb15" data-startfrom="122" data-source-offset="-503"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 121;"><span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q6 <span class="op">===</span> <span class="st">"Potencia estadística"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q6 Correcto:&lt;/b&gt; Capacidad de detectar diferencias reales si existen.&lt;/div&gt;`</span> <span class="op">:</span> q6 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q6 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="123" data-source-offset="-743"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 122;"><span id="cb16-123"><a href="#cb16-123" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`</span><span class="sc">${</span>q7 <span class="op">===</span> <span class="st">"Validez Interna"</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #2c7fb8;"&gt;&lt;b&gt;Q7 Correcto:&lt;/b&gt; Afecta la fidelidad de lo que realmente ocurrió en el estudio.&lt;/div&gt;`</span> <span class="op">:</span> q7 <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div style="color: #a50f15;"&gt;&lt;b&gt;Q7 Incorrecto.&lt;/b&gt;&lt;/div&gt;`</span><span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFByZWd1bnRhIDE6IEFuYXRvbcOtYSAtIFZhcmlhYmxlc1xyXG5odG1sYDxwIHN0eWxlPVwiZm9udC13ZWlnaHQ6IGJvbGQ7IG1hcmdpbi1ib3R0b206IDJweDtcIj4xLiBFbiBlc3RlIGVzdHVkaW8sIMK/cXXDqSByb2wgY3VtcGxlIGVsIFwiRGVzYXJyb2xsbyBkZSBEaWFiZXRlc1wiIGVuIGVsIHBsYW4gZGUgaW52ZXN0aWdhY2nDs24/PC9wPmBcclxudmlld29mIHExID0gSW5wdXRzLnJhZGlvKFxyXG4gIFtcIlZhcmlhYmxlIGRlIHByZWRpY2Npw7NuXCIsIFwiVmFyaWFibGUgZGUgdmFsb3JhY2nDs24gKHJlc3VsdGFkbylcIiwgXCJWYXJpYWJsZSBkZSBjb25mdXNpw7NuXCJdLCBcclxuICB7IHZhbHVlOiBudWxsIH1cclxuKVxyXG5cclxuLy8gUHJlZ3VudGEgMjogQW5hdG9tw61hIC0gRGlzZcOxb1xyXG5odG1sYDxwIHN0eWxlPVwiZm9udC13ZWlnaHQ6IGJvbGQ7IG1hcmdpbi10b3A6IDEwcHg7IG1hcmdpbi1ib3R0b206IDJweDtcIj4yLiBQYXJhIGVzdGFibGVjZXIgcXVlIGVsIHVzbyBkZSBlc3RhdGluYXMgcHJlY2VkZSBhbCBpbmljaW8gZGUgbGEgZGlhYmV0ZXMsIMK/cXXDqSBkaXNlw7FvIGVzIG3DoXMgcm9idXN0bz88L3A+YFxyXG52aWV3b2YgcTIgPSBJbnB1dHMucmFkaW8oXHJcbiAgW1wiRXN0dWRpbyBUcmFuc3ZlcnNhbFwiLCBcIkVzdHVkaW8gZGUgQ29ob3J0ZSBQcm9zcGVjdGl2b1wiLCBcIkVzdHVkaW8gZGUgQ2Fzb3MgeSBDb250cm9sZXNcIl0sIFxyXG4gIHsgdmFsdWU6IG51bGx9XHJcbilcclxuXHJcbi8vIFByZWd1bnRhIDM6IEZpc2lvbG9nw61hIC0gVmFsaWRleiBFeHRlcm5hXHJcbmh0bWxgPHAgc3R5bGU9XCJmb250LXdlaWdodDogYm9sZDsgbWFyZ2luLXRvcDogMTBweDsgbWFyZ2luLWJvdHRvbTogMnB4O1wiPjMuIFNpIGVsIGVzdHVkaW8gc29sbyBpbmNsdXllIGhvbWJyZXMgZGVwb3J0aXN0YXMgZGUgMjAtMzAgYcOxb3MsIMK/cXXDqSBwaWxhciBkZSBsYSBmaXNpb2xvZ8OtYSBzZSB2ZSBtw6FzIGFtZW5hemFkbz88L3A+YFxyXG52aWV3b2YgcTMgPSBJbnB1dHMucmFkaW8oXHJcbiAgW1wiVmFsaWRleiBJbnRlcm5hXCIsIFwiVmFsaWRleiBFeHRlcm5hIChHZW5lcmFsaXphYmlsaWRhZClcIiwgXCJFcnJvciBBbGVhdG9yaW9cIl0sIFxyXG4gIHsgdmFsdWU6IG51bGx9XHJcbilcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGAke3ExID09PSBcIlZhcmlhYmxlIGRlIHZhbG9yYWNpw7NuIChyZXN1bHRhZG8pXCIgPyBodG1sYDxkaXYgc3R5bGU9XCJjb2xvcjogIzJjN2ZiODtcIj48Yj5RMSBDb3JyZWN0bzo8L2I+IEVzIGVsIHJlc3VsdGFkbyBvIGVmZWN0byBxdWUgc2UgbWlkZS48L2Rpdj5gIDogcTEgPT09IG51bGwgPyBcIlwiIDogaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICNhNTBmMTU7XCI+PGI+UTEgSW5jb3JyZWN0by48L2I+PC9kaXY+YH1gXHJcbmh0bWxgJHtxMiA9PT0gXCJFc3R1ZGlvIGRlIENvaG9ydGUgUHJvc3BlY3Rpdm9cIiA/IGh0bWxgPGRpdiBzdHlsZT1cImNvbG9yOiAjMmM3ZmI4O1wiPjxiPlEyIENvcnJlY3RvOjwvYj4gUGVybWl0ZSBzZWd1aXIgYSBsb3Mgc3VqZXRvcyBwYXJhIGFzZWd1cmFyIGxhIHNlY3VlbmNpYSB0ZW1wb3JhbC48L2Rpdj5gIDogcTIgPT09IG51bGwgPyBcIlwiIDogaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICNhNTBmMTU7XCI+PGI+UTIgSW5jb3JyZWN0by48L2I+PC9kaXY+YH1gXHJcbmh0bWxgJHtxMyA9PT0gXCJWYWxpZGV6IEV4dGVybmEgKEdlbmVyYWxpemFiaWxpZGFkKVwiID8gaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICMyYzdmYjg7XCI+PGI+UTMgQ29ycmVjdG86PC9iPiBMYSBtdWVzdHJhIG5vIHJlcHJlc2VudGFyw61hIGEgbGEgcG9ibGFjacOzbiBkaWFuYSBnZW5lcmFsLjwvZGl2PmAgOiBxMyA9PT0gbnVsbCA/IFwiXCIgOiBodG1sYDxkaXYgc3R5bGU9XCJjb2xvcjogI2E1MGYxNTtcIj48Yj5RMyBJbmNvcnJlY3RvLjwvYj48L2Rpdj5gfWBcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gUHJlZ3VudGEgNDogRmlzaW9sb2fDrWEgLSBFcnJvciBTaXN0ZW3DoXRpY29cclxuaHRtbGA8cCBzdHlsZT1cImZvbnQtd2VpZ2h0OiBib2xkOyBtYXJnaW4tYm90dG9tOiAycHg7XCI+NC4gU2kgZWwgZ2x1Y8OzbWV0cm8gdXNhZG8gZXN0w6EgbWFsIGNhbGlicmFkbyB5IG1hcmNhIHNpZW1wcmUgMTAgbWcvZEwgbcOhcywgwr9xdcOpIHRpcG8gZGUgZXJyb3IgdGVuZW1vcz88L3A+YFxyXG52aWV3b2YgcTQgPSBJbnB1dHMucmFkaW8oXHJcbiAgW1wiRXJyb3IgQWxlYXRvcmlvXCIsIFwiRXJyb3IgU2lzdGVtw6F0aWNvIChTZXNnbyBkZSBtZWRpY2nDs24pXCIsIFwiRmFsdGEgZGUgUG90ZW5jaWFcIl0sIFxyXG4gIHsgdmFsdWU6IG51bGwgfVxyXG4pXHJcblxyXG4vLyBQcmVndW50YSA1OiBGaXNpb2xvZ8OtYSAtIEluZmVyZW5jaWEgQ2F1c2FsXHJcbmh0bWxgPHAgc3R5bGU9XCJmb250LXdlaWdodDogYm9sZDsgbWFyZ2luLXRvcDogMTBweDsgbWFyZ2luLWJvdHRvbTogMnB4O1wiPjUuIMK/Q8OzbW8gc2UgbGxhbWEgYWwgZmVuw7NtZW5vIGRvbmRlIGxhIG9iZXNpZGFkIGNhdXNhIHRhbnRvIGVsIHVzbyBkZSBlc3RhdGluYXMgY29tbyBsYSBkaWFiZXRlcywgZGlzdG9yc2lvbmFuZG8gbGEgcmVsYWNpw7NuPzwvcD5gXHJcbnZpZXdvZiBxNSA9IElucHV0cy5yYWRpbyhcclxuICBbXCJJbmZlcmVuY2lhIEludGVybmFcIiwgXCJFZmVjdG8gUGxhY2Vib1wiLCBcIlZhcmlhYmxlIGRlIENvbmZ1c2nDs25cIl0sIFxyXG4gIHsgdmFsdWU6IG51bGx9XHJcbilcclxuXHJcbi8vIFByZWd1bnRhIDY6IEFuYXRvbcOtYSAtIEVzdGFkw61zdGljYVxyXG5odG1sYDxwIHN0eWxlPVwiZm9udC13ZWlnaHQ6IGJvbGQ7IG1hcmdpbi10b3A6IDEwcHg7IG1hcmdpbi1ib3R0b206IDJweDtcIj42LiDCv1F1w6kgY29uY2VwdG8gZGVmaW5lIGxhIHByb2JhYmlsaWRhZCBkZSBoYWxsYXIgZWwgYXVtZW50byBkZSByaWVzZ28gZGUgRE0yIHNpIGVzdGUgcmVhbG1lbnRlIGV4aXN0ZT88L3A+YFxyXG52aWV3b2YgcTYgPSBJbnB1dHMucmFkaW8oXHJcbiAgW1wiUG90ZW5jaWEgZXN0YWTDrXN0aWNhXCIsIFwiVmFsaWRleiBkZSBjcml0ZXJpb1wiLCBcIkVycm9yIHNpc3RlbcOhdGljb1wiXSwgXHJcbiAgeyB2YWx1ZTogbnVsbH1cclxuKVxyXG5cclxuLy8gUHJlZ3VudGEgNzogRmlzaW9sb2fDrWEgLSBJbXBsZW1lbnRhY2nDs25cclxuaHRtbGA8cCBzdHlsZT1cImZvbnQtd2VpZ2h0OiBib2xkOyBtYXJnaW4tdG9wOiAxMHB4OyBtYXJnaW4tYm90dG9tOiAycHg7XCI+Ny4gU2kgbG9zIHBhY2llbnRlcyBvbHZpZGFuIHJlcG9ydGFyIHN1IHVzbyBkZSBtZWRpY2FjacOzbiBlbiBlbCBjdWVzdGlvbmFyaW8sIMK/cXXDqSB2YWxpZGV6IHNlIHBpZXJkZT88L3A+YFxyXG52aWV3b2YgcTcgPSBJbnB1dHMucmFkaW8oXHJcbiAgW1wiVmFsaWRleiBFeHRlcm5hXCIsIFwiVmFsaWRleiBJbnRlcm5hXCIsIFwiSW5mZXJlbmNpYSBDYXVzYWxcIl0sIFxyXG4gIHsgdmFsdWU6IG51bGx9XHJcbilcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGAke3E0ID09PSBcIkVycm9yIFNpc3RlbcOhdGljbyAoU2VzZ28gZGUgbWVkaWNpw7NuKVwiID8gaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICMyYzdmYjg7XCI+PGI+UTQgQ29ycmVjdG86PC9iPiBFcyB1bmEgZGlzdG9yc2nDs24gZW4gdW5hIGRpcmVjY2nDs24gZXNwZWPDrWZpY2EuPC9kaXY+YCA6IHE0ID09PSBudWxsID8gXCJcIiA6IGh0bWxgPGRpdiBzdHlsZT1cImNvbG9yOiAjYTUwZjE1O1wiPjxiPlE0IEluY29ycmVjdG8uPC9iPjwvZGl2PmB9YFxyXG5odG1sYCR7cTUgPT09IFwiVmFyaWFibGUgZGUgQ29uZnVzacOzblwiID8gaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICMyYzdmYjg7XCI+PGI+UTUgQ29ycmVjdG86PC9iPiBGYWN0b3JlcyBleHRlcm5vcyBxdWUgaW5mbHV5ZW4gZW4gbGEgcHJlZGljY2nDs24geSBlbCByZXN1bHRhZG8uPC9kaXY+YCA6IHE1ID09PSBudWxsID8gXCJcIiA6IGh0bWxgPGRpdiBzdHlsZT1cImNvbG9yOiAjYTUwZjE1O1wiPjxiPlE1IEluY29ycmVjdG8uPC9iPjwvZGl2PmB9YFxyXG5odG1sYCR7cTYgPT09IFwiUG90ZW5jaWEgZXN0YWTDrXN0aWNhXCIgPyBodG1sYDxkaXYgc3R5bGU9XCJjb2xvcjogIzJjN2ZiODtcIj48Yj5RNiBDb3JyZWN0bzo8L2I+IENhcGFjaWRhZCBkZSBkZXRlY3RhciBkaWZlcmVuY2lhcyByZWFsZXMgc2kgZXhpc3Rlbi48L2Rpdj5gIDogcTYgPT09IG51bGwgPyBcIlwiIDogaHRtbGA8ZGl2IHN0eWxlPVwiY29sb3I6ICNhNTBmMTU7XCI+PGI+UTYgSW5jb3JyZWN0by48L2I+PC9kaXY+YH1gXHJcbmh0bWxgJHtxNyA9PT0gXCJWYWxpZGV6IEludGVybmFcIiA/IGh0bWxgPGRpdiBzdHlsZT1cImNvbG9yOiAjMmM3ZmI4O1wiPjxiPlE3IENvcnJlY3RvOjwvYj4gQWZlY3RhIGxhIGZpZGVsaWRhZCBkZSBsbyBxdWUgcmVhbG1lbnRlIG9jdXJyacOzIGVuIGVsIGVzdHVkaW8uPC9kaXY+YCA6IHE3ID09PSBudWxsID8gXCJcIiA6IGh0bWxgPGRpdiBzdHlsZT1cImNvbG9yOiAjYTUwZjE1O1wiPjxiPlE3IEluY29ycmVjdG8uPC9iPjwvZGl2PmB9YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3ExJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3EyJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3EzJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3E0JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3E1JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3E2JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3E3JykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../capsulas";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

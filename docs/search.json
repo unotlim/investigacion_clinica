@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Anatomía y Fisiología de la Investigación",
     "section": "",
-    "text": "Bienvenidos a este repositorio de cápsulas metodológicas basadas en el marco de Browner et al. (2022). Aquí exploramos cómo la anatomía (el diseño) sostiene la fisiología (la validez) de un estudio.\nCita\nBrowner, Warren, S. et al. Diseño de investigaciones clínicas. Available from: VitalSource Bookshelf, (5th Edition). Wolters Kluwer Health, 2022.\n\n\n\n\n\n\n\n\n\n\n\n\nAnatomía y Fisiología de la Investigación\n\n\n\n\n\n\nDepartamento de Ciencias Médicas\n\n\n\n\n\n\nNo matching items"
+    "text": "Bienvenidos a este repositorio de cápsulas metodológicas basadas en el marco de Browner et al. (2022). Aquí exploramos cómo la anatomía (el diseño) sostiene la fisiología (la validez) de un estudio.\nCita:\nBrowner, Warren, S. et al. Diseño de investigaciones clínicas. Available from: VitalSource Bookshelf, (5th Edition). Wolters Kluwer Health, 2022.\nNota de autoría:\nEn la estructura pedagógica y redacción de los guiones de estas cápsulas se utilizó la inteligencia artificial Google Gemini como herramienta de apoyo para la síntesis de información y propuestas didácticas. El contenido final fue revisado y validado técnicamente por el autor.\nEl código quarto fue desarrollado en:\nR Core Team (2025). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing, Vienna, Austria. https://www.R-project.org/.\n\n\n\n\n\n\n\n\n\n\n\n\nAnatomía y Fisiología de la Investigación\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nAnatomía de la Investigación: Cinco Componentes del Plan\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nAnatomía de la Investigación: El Diseño del Estudio\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nFisiología del Estudio: Cómo Funciona el Diseño\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nFisiología del Estudio: Inferencia y Errores\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nAplicación Práctica: Estatinas y Riesgo de DM2\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -17,8 +17,8 @@
     "objectID": "capsulas/capsula1.html#introducción",
     "href": "capsulas/capsula1.html#introducción",
     "title": "Anatomía y Fisiología de la Investigación",
-    "section": "Introducción",
-    "text": "Introducción\nLa investigación clínica puede analizarse desde dos perspectivas fundamentales que determinan el éxito de un proyecto:\n\nAnatomía: Los elementos tangibles que conforman el plan del estudio.\nFisiología: El funcionamiento del estudio y cómo aporta conclusiones válidas.\n\nEl objetivo central es diseñar componentes que hagan el proyecto viable, eficiente, válido y ético."
+    "section": "",
+    "text": "La investigación clínica puede analizarse desde dos perspectivas fundamentales que determinan el éxito de un proyecto:\n\nAnatomía: Los elementos tangibles que conforman el plan del estudio.\nFisiología: El funcionamiento del estudio y cómo aporta conclusiones válidas.\n\nEl objetivo central es diseñar componentes que hagan el proyecto viable, eficiente, válido y ético."
   },
   {
     "objectID": "capsulas/capsula1.html#anatomía-de-la-investigación",
@@ -46,13 +46,251 @@
     "href": "capsulas/capsula1.html#evaluación-formativa",
     "title": "Anatomía y Fisiología de la Investigación",
     "section": "Evaluación Formativa",
-    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas basadas en los conceptos de diseño de investigaciones clínicas de Browner et al.\n\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;1. ¿Cuál de estos elementos NO forma parte de la anatomía (plan tangible) del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1 = Inputs.radio(\n  [\"Hipótesis de trabajo\", \"Validez interna\", \"Tamaño de la muestra\", \"Variables\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;2. ¿Cómo se llama al grado en que los resultados reflejan lo ocurrido dentro del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2 = Inputs.radio(\n  [\"Validez Interna\", \"Validez Externa\", \"Inferencia\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;3. Según el texto, ¿cuál es el objetivo principal al diseñar la fisiología de una investigación?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q3 = Inputs.radio(\n  [\"Maximizar la validez de las inferencias\", \"Obtener un tamaño de muestra grande\", \"Finalizar el estudio rápido\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1 === \"Validez interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; La validez interna es parte de la fisiología, no de los componentes tangibles del plan.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Este es un elemento tangible (anatomía) del plan de estudio.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2 === \"Validez Interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; Es el grado en que los resultados reflejan lo que realmente ocurrió en el estudio.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; La validez externa se refiere a la generalización hacia el mundo real.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q3 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3 === \"Maximizar la validez de las inferencias\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; El objetivo es reducir errores para maximizar la validez de las inferencias.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; El fin último es proteger la validez de las inferencias sobre el mundo real.&lt;/div&gt;`}`"
+    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas basadas en los conceptos de diseño de investigaciones clínicas de Browner et al.\n\n\n\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;1. ¿Cuál de estos elementos NO forma parte de la anatomía (plan tangible) del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Hipótesis de trabajo\", \"Validez interna\", \"Tamaño de la muestra\", \"Variables\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;2. ¿Cómo se llama al grado en que los resultados reflejan lo ocurrido dentro del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Validez Interna\", \"Validez Externa\", \"Inferencia\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;3. Según el texto, ¿cuál es el objetivo principal al diseñar la fisiología de una investigación?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"Maximizar la validez de las inferencias\", \"Obtener un tamaño de muestra grande\", \"Finalizar el estudio rápido\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1 === \"Validez interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; La validez interna es parte de la fisiología, no de los componentes tangibles del plan.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Este es un elemento tangible (anatomía) del plan de estudio.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2 === \"Validez Interna\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; Es el grado en que los resultados reflejan lo que realmente ocurrió en el estudio.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; La validez externa se refiere a la generalización hacia el mundo real.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3 === \"Maximizar la validez de las inferencias\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; El objetivo es reducir errores para maximizar la validez de las inferencias.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; El fin último es proteger la validez de las inferencias sobre el mundo real.&lt;/div&gt;`}`"
   },
   {
     "objectID": "capsulas/capsula1.html#resumen-del-objetivo",
     "href": "capsulas/capsula1.html#resumen-del-objetivo",
     "title": "Anatomía y Fisiología de la Investigación",
     "section": "Resumen del Objetivo",
-    "text": "Resumen del Objetivo\n\n\n\n\n\n\nMaximizar la Validez\n\n\nEl objetivo final de la investigación clínica es reducir al mínimo cualquier error que amenace la validez de las inferencias.\n\n\n\n\nUn buen diseño facilita la implementación.\nUna implementación rigurosa asegura la validez interna.\nUnas conclusiones sólidas permiten la generalización al mundo real."
+    "text": "Resumen del Objetivo\n\n\n\n\n\n\nImportantMaximizar la Validez\n\n\n\nEl objetivo final de la investigación clínica es reducir al mínimo cualquier error que amenace la validez de las inferencias.\n\n\n\nUn buen diseño facilita la implementación.\nUna implementación rigurosa asegura la validez interna.\nUnas conclusiones sólidas permiten la generalización al mundo real."
+  },
+  {
+    "objectID": "capsulas/capsula5.html",
+    "href": "capsulas/capsula5.html",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "",
+    "text": "Muchos estudios buscan establecer una relación causa-efecto para identificar intervenciones que mejoren la salud.\n\n\nEl desafío: Si hallamos una asociación (ej. cafeína y menos demencia), ¿es causal o se debe a una variable de confusión (ej. lectura diaria)?.\nObjetivo: Reducir la probabilidad de explicaciones competitivas es el reto principal en diseños observacionales.\nEstrategia: Centrarse en el diseño e implementación previene errores antes de que ocurran."
+  },
+  {
+    "objectID": "capsulas/capsula5.html#inferencia-causal",
+    "href": "capsulas/capsula5.html#inferencia-causal",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "",
+    "text": "Muchos estudios buscan establecer una relación causa-efecto para identificar intervenciones que mejoren la salud.\n\n\nEl desafío: Si hallamos una asociación (ej. cafeína y menos demencia), ¿es causal o se debe a una variable de confusión (ej. lectura diaria)?.\nObjetivo: Reducir la probabilidad de explicaciones competitivas es el reto principal en diseños observacionales.\nEstrategia: Centrarse en el diseño e implementación previene errores antes de que ocurran."
+  },
+  {
+    "objectID": "capsulas/capsula5.html#tipos-de-errores-en-la-investigación",
+    "href": "capsulas/capsula5.html#tipos-de-errores-en-la-investigación",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "Tipos de Errores en la Investigación",
+    "text": "Tipos de Errores en la Investigación\nReconociendo que ningún estudio es perfecto, debemos distinguir dos tipos de errores para minimizarlos:\n\n\n1. Error Aleatorio (Azar)\n\nNo tiene un patrón predecible y distorsiona mediciones en cualquier dirección.\nSolución: Aumentar el tamaño de la muestra aumenta la precisión.\n\n\n\n2. Error Sistemático (Sesgo)\n\nVariación que distorsiona los resultados en una dirección específica.\nSolución: Mejorar la exactitud mediante un mejor diseño; aumentar la muestra NO lo corrige."
+  },
+  {
+    "objectID": "capsulas/capsula5.html#control-de-errores",
+    "href": "capsulas/capsula5.html#control-de-errores",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "Control de Errores",
+    "text": "Control de Errores\n\n\n\n\n\n\n\n\nTipo de Error\nEstrategia de Control\n\n\n\n\nAleatorio\nMejorar precisión y aumentar tamaño de muestra.\n\n\nSistemático\nMejorar exactitud, validez y elegir un mejor diseño.\n\n\nAmbos\nImplementar protocolos de control de calidad.\n\n\n\n\nDato Clave: El error de medición puede ser tanto aleatorio (variación en respuestas repetidas) como sistemático (preguntas mal formuladas)."
+  },
+  {
+    "objectID": "capsulas/capsula5.html#el-contrato-del-investigador",
+    "href": "capsulas/capsula5.html#el-contrato-del-investigador",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "El “Contrato” del Investigador",
+    "text": "El “Contrato” del Investigador\nDiseñar un estudio es como negociar un contrato sindical.\n\n\nLas Concesiones: Se debe equilibrar la validez (ideal) con la viabilidad (realidad).\nEl Paso Vital: Una vez formulado el plan, hay que decidir si el estudio vale la pena ser realizado tal cual se diseñó.\nResiliencia: La presteza esta en rechazar ideas que no funcionan y pasar a otras mejores."
+  },
+  {
+    "objectID": "capsulas/capsula5.html#evaluación-formativa",
+    "href": "capsulas/capsula5.html#evaluación-formativa",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "Evaluación Formativa",
+    "text": "Evaluación Formativa\n\nResponde sobre el control de errores según Browner et al.\n\n\n\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 2px;\"&gt;1. ¿Qué efecto tiene aumentar el tamaño de la muestra sobre el error sistemático?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Lo reduce proporcionalmente\", \"Aumenta la exactitud\", \"No tiene ningún efecto\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;2. ¿Cuál es la principal técnica para disminuir la influencia del error aleatorio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Eliminar el sesgo de selección\", \"Aumentar el tamaño de la muestra\", \"Cambiar la hipótesis de trabajo\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;3. Según la analogía del contrato, ¿cuál es el paso que a veces se omite por error?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"Escribir la hipótesis\", \"Decidir si vale la pena llevar a cabo el estudio diseñado\", \"Analizar los datos recolectados\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === null ? html`&lt;i&gt;Esperando Q1...&lt;/i&gt;` : q1 === \"No tiene ningún efecto\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Correcto:&lt;/b&gt; El sesgo solo se corrige con mejor diseño, no con más participantes.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Incorrecto.&lt;/b&gt; El error sistemático es independiente del tamaño muestral.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q2...&lt;/i&gt;&lt;/div&gt;` : q2 === \"Aumentar el tamaño de la muestra\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Correcto:&lt;/b&gt; Esto aumenta la precisión al reducir la variabilidad por azar.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q3...&lt;/i&gt;&lt;/div&gt;` : q3 === \"Decidir si vale la pena llevar a cabo el estudio diseñado\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Correcto:&lt;/b&gt; Es fundamental evaluar la viabilidad y fiabilidad antes de empezar.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula5.html#conclusión-final",
+    "href": "capsulas/capsula5.html#conclusión-final",
+    "title": "Fisiología del Estudio: Inferencia y Errores",
+    "section": "Conclusión Final",
+    "text": "Conclusión Final\nLa validez de una investigación no depende de la ausencia total de errores (imposible), sino de que estos sean aceptables y no invaliden las conclusiones.\nLa Precisión combate el azar.\nLa Exactitud combate el sesgo."
+  },
+  {
+    "objectID": "capsulas/capsula3.html",
+    "href": "capsulas/capsula3.html",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "",
+    "text": "No existe un diseño perfecto para todas las hipótesis de trabajo. La clave es determinar el tipo de diseño que mejor se adapte a la hipótesis y a los recursos disponibles.\n\n\nDecisión Fundamental: Elegir entre aplicar una intervención (ensayo clínico) o simplemente realizar mediciones (estudio observacional).\nEl Estándar de Oro: El ensayo ciego aleatorizado suele ser el más deseable para establecer causalidad.\nViabilidad: En muchas situaciones, los diseños observacionales son la única opción ética o práctica (ej. no se puede asignar aleatoriamente a alguien a fumar o dejar de tomar café)."
+  },
+  {
+    "objectID": "capsulas/capsula3.html#selección-del-diseño",
+    "href": "capsulas/capsula3.html#selección-del-diseño",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "",
+    "text": "No existe un diseño perfecto para todas las hipótesis de trabajo. La clave es determinar el tipo de diseño que mejor se adapte a la hipótesis y a los recursos disponibles.\n\n\nDecisión Fundamental: Elegir entre aplicar una intervención (ensayo clínico) o simplemente realizar mediciones (estudio observacional).\nEl Estándar de Oro: El ensayo ciego aleatorizado suele ser el más deseable para establecer causalidad.\nViabilidad: En muchas situaciones, los diseños observacionales son la única opción ética o práctica (ej. no se puede asignar aleatoriamente a alguien a fumar o dejar de tomar café)."
+  },
+  {
+    "objectID": "capsulas/capsula3.html#diseños-observacionales-frecuentes",
+    "href": "capsulas/capsula3.html#diseños-observacionales-frecuentes",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "Diseños Observacionales Frecuentes",
+    "text": "Diseños Observacionales Frecuentes\n\nLos estudios observacionales son pilares de la investigación clínica cuando no intervenimos directamente.\n\n\n\n\n\n\n\nDiseño\nCaracterística Principal\n\n\n\n\nTransversal\nEl grupo es analizado en un solo momento dado.\n\n\nCohortes\nUn grupo es identificado al inicio y seguido a lo largo del tiempo.\n\n\nCasos y Controles\nCompara un grupo con el resultado (casos) vs. uno sin él (controles).\n\n\n\n\nNota: Las cohortes pueden ser prospectivas (hacia el futuro) o retrospectivas (basadas en datos del pasado)."
+  },
+  {
+    "objectID": "capsulas/capsula3.html#secuencia-típica-de-investigación",
+    "href": "capsulas/capsula3.html#secuencia-típica-de-investigación",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "Secuencia Típica de Investigación",
+    "text": "Secuencia Típica de Investigación\nLa investigación suele avanzar en etapas lógicas de complejidad y costo creciente:\n\n\nEstudios Descriptivos: Exploran el terreno describiendo la distribución de salud y enfermedad (ej. ¿qué proporción de adultos mayores tiene disfunción cognitiva?).\nEstudios Analíticos: Evalúan asociaciones para permitir inferencias sobre relaciones causa-efecto.\nEnsayos Clínicos: El último paso para establecer los efectos de una intervención; suelen ser más difíciles, costosos y riesgosos."
+  },
+  {
+    "objectID": "capsulas/capsula3.html#evaluación-formativa",
+    "href": "capsulas/capsula3.html#evaluación-formativa",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "Evaluación Formativa",
+    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas basadas en la taxonomía de diseños de Browner et al.\n\n\n\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 2px;\"&gt;1. ¿Qué diseño es ideal para estudiar variables de valoración poco frecuentes por su bajo costo?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Ensayo Clínico\", \"Estudio de Cohortes\", \"Estudio de Casos y Controles\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;2. ¿En qué fase suelen producirse los ensayos clínicos?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Fase inicial (exploratoria)\", \"Fase tardía (tras estudios observacionales)\", \"En cualquier momento sin orden previo\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;3. ¿Cómo se define un estudio de cohorte retrospectivo?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"Sigue a los participantes hacia el futuro\", \"Analiza información recopilada en el pasado\", \"Mide variables en un único punto del tiempo\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === null ? html`&lt;i&gt;Esperando Q1...&lt;/i&gt;` : q1 === \"Estudio de Casos y Controles\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Correcto:&lt;/b&gt; Su idoneidad para eventos raros los hace atractivos.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q2...&lt;/i&gt;&lt;/div&gt;` : q2 === \"Fase tardía (tras estudios observacionales)\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Correcto:&lt;/b&gt; Surgen tras hallazgos observacionales.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q3...&lt;/i&gt;&lt;/div&gt;` : q3 === \"Analiza información recopilada en el pasado\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Correcto:&lt;/b&gt; Utiliza registros previos.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula3.html#conclusión-la-frase-resumen",
+    "href": "capsulas/capsula3.html#conclusión-la-frase-resumen",
+    "title": "Anatomía de la Investigación: El Diseño del Estudio",
+    "section": "Conclusión: La Frase Resumen",
+    "text": "Conclusión: La Frase Resumen\nUna descripción concisa de la hipótesis y el diseño aclara las ideas y orienta a los colegas.\n\nRegla de Oro: Si el estudio tiene dos fases, mencione el diseño de cada una.\n\nEjemplo: “Estudio transversal sobre consumo de cafeína, seguido de una cohorte prospectiva para evaluar deterioro cognitivo”.\n\n\n\n\n\n\n\nTip\n\n\n\nEl Éxito del Plan\nAunque no hay diseños perfectos, un diseño bien elegido es aquel que maximiza la fiabilidad de la respuesta con los recursos disponibles."
+  },
+  {
+    "objectID": "capsulas/capsula1.html",
+    "href": "capsulas/capsula1.html",
+    "title": "Anatomía y Fisiología de la Investigación",
+    "section": "",
+    "text": "La investigación clínica puede analizarse desde dos perspectivas fundamentales que determinan el éxito de un proyecto:\n\nAnatomía: Los elementos tangibles que conforman el plan del estudio.\nFisiología: El funcionamiento del estudio y cómo aporta conclusiones válidas.\n\nEl objetivo central es diseñar componentes que hagan el proyecto viable, eficiente, válido y ético."
+  },
+  {
+    "objectID": "capsulas/capsula2.html",
+    "href": "capsulas/capsula2.html",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "",
+    "text": "La hipótesis de trabajo representa el objetivo del estudio y la incertidumbre que se desea resolver.\n\n\nComienzan como una preocupación general que debe reducirse a un tema concreto e investigable.\nRequiere dividir la pregunta general en componentes específicos para construir el protocolo.\nEl investigador debe asegurar que el tema sea viable, importante, novedoso y ético."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#la-hipótesis-de-trabajo",
+    "href": "capsulas/capsula2.html#la-hipótesis-de-trabajo",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "",
+    "text": "La hipótesis de trabajo representa el objetivo del estudio y la incertidumbre que se desea resolver.\n\n\nComienzan como una preocupación general que debe reducirse a un tema concreto e investigable.\nRequiere dividir la pregunta general en componentes específicos para construir el protocolo.\nEl investigador debe asegurar que el tema sea viable, importante, novedoso y ético."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#antecedentes-e-importancia",
+    "href": "capsulas/capsula2.html#antecedentes-e-importancia",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Antecedentes e Importancia",
+    "text": "Antecedentes e Importancia\nPara elaborar una hipótesis significativa, es fundamental conocer el estado del arte.\n\n\nEl primer paso es determinar lo que se sabe (o no) sobre el tema mediante una revisión exhaustiva y consulta con expertos.\nSe deben identificar las preguntas importantes que siguen sin respuesta.\nEsta sección justifica el estudio citando investigaciones pertinentes y señalando cómo los nuevos resultados resolverán incertidumbres o cambiarán la práctica clínica."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#participantes-en-el-estudio",
+    "href": "capsulas/capsula2.html#participantes-en-el-estudio",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Participantes en el Estudio",
+    "text": "Participantes en el Estudio\nLa elección de la muestra implica dos decisiones estratégicas:\n\n\nDefinición de la población: Especificar los criterios de inclusión y exclusión.\nReclutamiento: Establecer cómo se obtendrá un número adecuado de personas de un subconjunto accesible.\n\n\nEjemplo: En un estudio sobre meditación, se pueden revisar expedientes electrónicos para identificar pacientes y controles tras la aprobación de un Comité de Ética."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#variables-del-estudio",
+    "href": "capsulas/capsula2.html#variables-del-estudio",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Variables del Estudio",
+    "text": "Variables del Estudio\nEl diseño requiere definir con precisión qué se va a medir:\n\n\nVariable de Predicción: La que se produce primero o es causal por razones biológicas.\nVariable de Valoración: El resultado o efecto que se mide.\nIntervención: En ensayos clínicos, es una variable de predicción manipulada (tratamiento o placebo).\nVariables de Confusión: Otros factores que influyen en el resultado y pueden confundir la interpretación; se controlan mediante la aleatorización."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#cuestiones-estadísticas",
+    "href": "capsulas/capsula2.html#cuestiones-estadísticas",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Cuestiones Estadísticas",
+    "text": "Cuestiones Estadísticas\nEs imperativo desarrollar planes para el tamaño de la muestra y el análisis de datos.\n\n\nHipótesis de Investigación: Una versión de la hipótesis de trabajo que permite probar la significación estadística.\nTamaño de la Muestra: Número de participantes necesarios para hallar una diferencia significativa con una probabilidad razonable (Potencia).\nEstudios Descriptivos: No requieren hipótesis de significación; se enfocan en intervalos de confianza para medias o proporciones."
+  },
+  {
+    "objectID": "capsulas/capsula2.html#evaluación-formativa",
+    "href": "capsulas/capsula2.html#evaluación-formativa",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Evaluación Formativa",
+    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas basadas en los componentes detallados por Browner et al.\n\n\n\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;1. ¿Cómo se denomina a la variable que se produce primero o que tiene más probabilidades de ser causal?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Variable de valoración\", \"Variable de confusión\", \"Variable de predicción\", \"Variable descriptiva\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;2. ¿Cuál es el propósito principal de la sección de Antecedentes e Importancia?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Calcular el tamaño de la muestra\", \"Justificar el estudio señalando incertidumbres\", \"Definir los criterios de exclusión\"], \n  { value: null }\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.65em;\"&gt;3. En estadística, ¿qué es la \"potencia\" de un estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"La fuerza del tratamiento\", \"La probabilidad de hallar una diferencia significativa si existe\", \"El número total de variables medidas\"], \n  { value: null }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1 === \"Variable de predicción\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; Es la variable que precede o causa el efecto.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; La de valoración es el resultado; la de predicción es la causa probable.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2 === \"Justificar el estudio señalando incertidumbres\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; Esta sección sintetiza lo conocido para justificar la investigación.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; Su función es contextualizar y justificar el valor científico del estudio.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3 === \"La probabilidad de hallar una diferencia significativa si existe\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; Es la probabilidad razonable de encontrar resultados positivos si realmente los hay.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; La potencia se refiere a la capacidad estadística de detectar diferencias reales.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula2.html#resumen-de-la-anatomía-del-plan",
+    "href": "capsulas/capsula2.html#resumen-de-la-anatomía-del-plan",
+    "title": "Anatomía de la Investigación: Cinco Componentes del Plan",
+    "section": "Resumen de la Anatomía del Plan",
+    "text": "Resumen de la Anatomía del Plan\nEl éxito de la fase de planificación depende de la precisión en estos cuatro pilares:\n\n\nLa Hipótesis: Debe pasar de una preocupación general a un objetivo concreto, viable y ético.\nAntecedentes: Justifican el estudio al identificar las incertidumbres que siguen sin respuesta en la literatura actual.\nMuestreo: Requiere definir criterios de inclusión/exclusión claros y una estrategia de reclutamiento efectiva.\nVariables y Estadística: Esencial distinguir entre predicción (causa) y valoración (resultado), asegurando una potencia adecuada para hallar diferencias significativas.\n\n\n\n\n\n\n\nTipConclusión para el Investigador\n\n\n\nUna hipótesis bien definida y fundamentada en antecedentes sólidos permite calcular el tamaño de muestra necesario para que los resultados tengan validez científica."
+  },
+  {
+    "objectID": "capsulas/capsula4.html",
+    "href": "capsulas/capsula4.html",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "",
+    "text": "Transformar una Hipótesis de Trabajo en un Plan del Estudio es un ejercicio de equilibrio entre el rigor ideal y la viabilidad práctica.\n\n\nMuestra de participantes: Dado que es imposible estudiar a toda la población diana, se debe seleccionar una muestra representativa que sea viable de alcanzar.\nVariables como sustitutos: Los fenómenos de interés (como “función cognitiva normal”) se operativizan mediante variables medibles (como “ausencia de diagnóstico en ficha clínica”).\nEl costo del realismo: Cada elección que hace el estudio más eficiente (ej. usar cuestionarios autoinformados) introduce el riesgo de responder una pregunta ligeramente diferente a la original."
+  },
+  {
+    "objectID": "capsulas/capsula4.html#de-la-hipótesis-al-plan",
+    "href": "capsulas/capsula4.html#de-la-hipótesis-al-plan",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "",
+    "text": "Transformar una Hipótesis de Trabajo en un Plan del Estudio es un ejercicio de equilibrio entre el rigor ideal y la viabilidad práctica.\n\n\nMuestra de participantes: Dado que es imposible estudiar a toda la población diana, se debe seleccionar una muestra representativa que sea viable de alcanzar.\nVariables como sustitutos: Los fenómenos de interés (como “función cognitiva normal”) se operativizan mediante variables medibles (como “ausencia de diagnóstico en ficha clínica”).\nEl costo del realismo: Cada elección que hace el estudio más eficiente (ej. usar cuestionarios autoinformados) introduce el riesgo de responder una pregunta ligeramente diferente a la original."
+  },
+  {
+    "objectID": "capsulas/capsula4.html#implementación-y-validez-interna",
+    "href": "capsulas/capsula4.html#implementación-y-validez-interna",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "Implementación y Validez Interna",
+    "text": "Implementación y Validez Interna\nIncluso un plan perfecto puede fallar si la implementación no es rigurosa. La fidelidad del estudio real con respecto al plan determina la validez de los resultados.\n\n\nMuestra Real vs. Prevista: Los diagnósticos incompletos, direcciones erróneas o la negativa de los pacientes a participar alteran la muestra final.\nErrores de Medición: Formatos poco claros en cuestionarios pueden llevar a que los participantes omitan preguntas o marquen opciones equivocadas.\nImpacto: Si la muestra y mediciones reales no representan fielmente lo previsto, se reduce la capacidad de extraer conclusiones válidas (Validez Interna)."
+  },
+  {
+    "objectID": "capsulas/capsula4.html#el-camino-de-la-inferencia",
+    "href": "capsulas/capsula4.html#el-camino-de-la-inferencia",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "El Camino de la Inferencia",
+    "text": "El Camino de la Inferencia\nPara generar conocimiento útil, el investigador debe recorrer dos procesos críticos de interpretación:\n\n\nInferencia Interna: ¿Qué tan bien representan los resultados del estudio real lo que se definió en el plan? (Amenazada por errores de implementación).\nInferencia Externa: ¿Qué tan bien se aplican las conclusiones del estudio a la población diana en el mundo real? (Amenazada por errores de diseño).\n\n\n\nEstrategia: La planificación debe anticipar estos errores para minimizar las brechas entre la teoría y la práctica."
+  },
+  {
+    "objectID": "capsulas/capsula4.html#evaluación-formativa",
+    "href": "capsulas/capsula4.html#evaluación-formativa",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "Evaluación Formativa",
+    "text": "Evaluación Formativa\n\nResponde las siguientes preguntas sobre la fisiología de la investigación según Browner et al.\n\n\n\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 2px;\"&gt;1. ¿Qué tipo de validez se ve principalmente afectada por errores en la implementación del estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Validez Externa\", \"Validez Interna\", \"Validez de Criterio\"], \n  { value: null }\n)\n\n// Pregunta 2\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;2. ¿Por qué el uso de cuestionarios autoinformados puede ser problemático?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Es demasiado costoso\", \"Los participantes pueden no recordar con exactitud sus hábitos\", \"Requiere aprobación ética adicional\"], \n  { value: null}\n)\n\n// Pregunta 3\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;3. ¿Qué representa la brecha entre la Hipótesis de Trabajo y el Plan del Estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"Un error de implementación\", \"Una elección para hacer el estudio viable y eficiente\", \"Un fallo en el análisis estadístico\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === null ? html`&lt;i&gt;Esperando Q1...&lt;/i&gt;` : q1 === \"Validez Interna\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Correcto:&lt;/b&gt; La validez interna mide la fidelidad entre el plan y el estudio real.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;\"&gt;&lt;b&gt;Q1 Incorrecto.&lt;/b&gt; Revise la relación entre implementación y ejecución.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q2...&lt;/i&gt;&lt;/div&gt;` : q2 === \"Los participantes pueden no recordar con exactitud sus hábitos\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Correcto:&lt;/b&gt; La falta de exactitud en el recuerdo es una limitación común.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q2 Incorrecto.&lt;/b&gt; Los cuestionarios son baratos, pero imprecisos.&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === null ? html`&lt;div style=\"margin-top:10px;\"&gt;&lt;i&gt;Esperando Q3...&lt;/i&gt;&lt;/div&gt;` : q3 === \"Una elección para hacer el estudio viable y eficiente\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Correcto:&lt;/b&gt; El diseño implica ajustar la pregunta ideal a una realidad manejable.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;\"&gt;&lt;b&gt;Q3 Incorrecto.&lt;/b&gt; Esa brecha ocurre en la fase de diseño.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula4.html#resumen-del-proceso",
+    "href": "capsulas/capsula4.html#resumen-del-proceso",
+    "title": "Fisiología del Estudio: Cómo Funciona el Diseño",
+    "section": "Resumen del Proceso",
+    "text": "Resumen del Proceso\n\nEl desafío del investigador\nEl objetivo final es reducir al mínimo las diferencias entre los tres niveles: la pregunta ideal, el plan diseñado y el estudio ejecutado.\nDiseño: Protege la validez externa seleccionando muestras y variables adecuadas.\nImplementación: Protege la validez interna mediante una ejecución rigurosa de las mediciones y el reclutamiento."
+  },
+  {
+    "objectID": "capsulas/capsula6.html",
+    "href": "capsulas/capsula6.html",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "",
+    "text": "Al diseñar un estudio para evaluar si el uso de estatinas de alta potencia aumenta el riesgo de desarrollar DM2, es fundamental definir primero los componentes tangibles del plan. Identifica en esta propuesta la hipótesis de trabajo, la variable de predicción (exposición a la droga) y la variable de valoración (incidencia de diabetes). Además, reflexiona sobre cómo la selección de los participantes y el diseño del estudio (sea un ensayo clínico o una cohorte) conforman la estructura básica que permitirá abordar la pregunta de investigación de manera viable y ética."
+  },
+  {
+    "objectID": "capsulas/capsula6.html#la-anatomía-del-plan",
+    "href": "capsulas/capsula6.html#la-anatomía-del-plan",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "",
+    "text": "Al diseñar un estudio para evaluar si el uso de estatinas de alta potencia aumenta el riesgo de desarrollar DM2, es fundamental definir primero los componentes tangibles del plan. Identifica en esta propuesta la hipótesis de trabajo, la variable de predicción (exposición a la droga) y la variable de valoración (incidencia de diabetes). Además, reflexiona sobre cómo la selección de los participantes y el diseño del estudio (sea un ensayo clínico o una cohorte) conforman la estructura básica que permitirá abordar la pregunta de investigación de manera viable y ética."
+  },
+  {
+    "objectID": "capsulas/capsula6.html#fisiología-implementación-y-causalidad",
+    "href": "capsulas/capsula6.html#fisiología-implementación-y-causalidad",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "2. Fisiología, Implementación y Causalidad",
+    "text": "2. Fisiología, Implementación y Causalidad\n\nLa fisiología del estudio explica cómo este funciona para transformar una pregunta científica en una conclusión sobre el mundo real. En el caso de las estatinas, debemos preguntarnos si existe una verdadera relación causa-efecto o si los resultados están distorsionados por variables de confusión, como la obesidad de los sujetos. Una implementación rigurosa es crítica: si los investigadores no logran un seguimiento adecuado o cometen errores sistemáticos en la medición de la glucemia, la fidelidad del estudio real respecto al plan original se verá comprometida, afectando la capacidad de realizar inferencias válidas."
+  },
+  {
+    "objectID": "capsulas/capsula6.html#el-desafío-de-la-validez",
+    "href": "capsulas/capsula6.html#el-desafío-de-la-validez",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "3. El Desafío de la Validez",
+    "text": "3. El Desafío de la Validez\n\nFinalmente, el éxito de la investigación depende de equilibrar dos pilares fundamentales: la validez interna y la validez externa. El estudiante debe evaluar si los resultados reflejan lo que realmente ocurrió dentro de la muestra (validez interna), minimizando los errores aleatorios mediante un tamaño de muestra suficiente. Al mismo tiempo, debe juzgar la validez externa o generalizabilidad: ¿pueden las conclusiones sobre el riesgo de diabetes en este grupo específico de pacientes aplicarse a la población general que consume estatinas en la práctica clínica diaria?."
+  },
+  {
+    "objectID": "capsulas/capsula6.html#evaluación-formativa-parte-i",
+    "href": "capsulas/capsula6.html#evaluación-formativa-parte-i",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "Evaluación Formativa: Parte I",
+    "text": "Evaluación Formativa: Parte I\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 2px;\"&gt;1. En este estudio, ¿qué rol cumple el \"Desarrollo de Diabetes\" en el plan de investigación?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q1 = Inputs.radio(\n  [\"Variable de predicción\", \"Variable de valoración (resultado)\", \"Variable de confusión\"], \n  { value: null }\n)\n\n// Pregunta 2: Anatomía - Diseño\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;2. Para establecer que el uso de estatinas precede al inicio de la diabetes, ¿qué diseño es más robusto?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q2 = Inputs.radio(\n  [\"Estudio Transversal\", \"Estudio de Cohorte Prospectivo\", \"Estudio de Casos y Controles\"], \n  { value: null}\n)\n\n// Pregunta 3: Fisiología - Validez Externa\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;3. Si el estudio solo incluye hombres deportistas de 20-30 años, ¿qué pilar de la fisiología se ve más amenazado?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q3 = Inputs.radio(\n  [\"Validez Interna\", \"Validez Externa (Generalizabilidad)\", \"Error Aleatorio\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q1 === \"Variable de valoración (resultado)\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q1 Correcto:&lt;/b&gt; Es el resultado o efecto que se mide.&lt;/div&gt;` : q1 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q1 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q2 === \"Estudio de Cohorte Prospectivo\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q2 Correcto:&lt;/b&gt; Permite seguir a los sujetos para asegurar la secuencia temporal.&lt;/div&gt;` : q2 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q2 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q3 === \"Validez Externa (Generalizabilidad)\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q3 Correcto:&lt;/b&gt; La muestra no representaría a la población diana general.&lt;/div&gt;` : q3 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q3 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "capsulas/capsula6.html#evaluación-formativa-parte-ii",
+    "href": "capsulas/capsula6.html#evaluación-formativa-parte-ii",
+    "title": "Aplicación Práctica: Estatinas y Riesgo de DM2",
+    "section": "Evaluación Formativa: Parte II",
+    "text": "Evaluación Formativa: Parte II\n\n\n\nCode\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 2px;\"&gt;4. Si el glucómetro usado está mal calibrado y marca siempre 10 mg/dL más, ¿qué tipo de error tenemos?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\nCode\nviewof q4 = Inputs.radio(\n  [\"Error Aleatorio\", \"Error Sistemático (Sesgo de medición)\", \"Falta de Potencia\"], \n  { value: null }\n)\n\n// Pregunta 5: Fisiología - Inferencia Causal\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;5. ¿Cómo se llama al fenómeno donde la obesidad causa tanto el uso de estatinas como la diabetes, distorsionando la relación?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q5 = Inputs.radio(\n  [\"Inferencia Interna\", \"Efecto Placebo\", \"Variable de Confusión\"], \n  { value: null}\n)\n\n// Pregunta 6: Anatomía - Estadística\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;6. ¿Qué concepto define la probabilidad de hallar el aumento de riesgo de DM2 si este realmente existe?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q6 = Inputs.radio(\n  [\"Potencia estadística\", \"Validez de criterio\", \"Error sistemático\"], \n  { value: null}\n)\n\n// Pregunta 7: Fisiología - Implementación\nhtml`&lt;p style=\"font-weight: bold; margin-top: 10px; margin-bottom: 2px;\"&gt;7. Si los pacientes olvidan reportar su uso de medicación en el cuestionario, ¿qué validez se pierde?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nviewof q7 = Inputs.radio(\n  [\"Validez Externa\", \"Validez Interna\", \"Inferencia Causal\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q4 === \"Error Sistemático (Sesgo de medición)\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q4 Correcto:&lt;/b&gt; Es una distorsión en una dirección específica.&lt;/div&gt;` : q4 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q4 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q5 === \"Variable de Confusión\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q5 Correcto:&lt;/b&gt; Factores externos que influyen en la predicción y el resultado.&lt;/div&gt;` : q5 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q5 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q6 === \"Potencia estadística\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q6 Correcto:&lt;/b&gt; Capacidad de detectar diferencias reales si existen.&lt;/div&gt;` : q6 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q6 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`\n\n\n\n\n\n\n\n\n\nCode\nhtml`${q7 === \"Validez Interna\" ? html`&lt;div style=\"color: #2c7fb8;\"&gt;&lt;b&gt;Q7 Correcto:&lt;/b&gt; Afecta la fidelidad de lo que realmente ocurrió en el estudio.&lt;/div&gt;` : q7 === null ? \"\" : html`&lt;div style=\"color: #a50f15;\"&gt;&lt;b&gt;Q7 Incorrecto.&lt;/b&gt;&lt;/div&gt;`}`"
   }
 ]

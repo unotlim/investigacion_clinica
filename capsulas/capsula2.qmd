@@ -1,0 +1,193 @@
+---
+title: "Anatomía de la Investigación: Cinco Componentes del Plan"
+subtitle: "Diseño de Investigaciones Clínicas"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: true
+    footer: "Basado en Browner et al. (2022)"
+---
+
+## La Hipótesis de Trabajo
+
+La hipótesis de trabajo representa el **objetivo del estudio** y la incertidumbre que se desea resolver.
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+* Comienzan como una preocupación general que debe reducirse a un tema concreto e investigable.
+* Requiere dividir la pregunta general en componentes específicos para construir el protocolo.
+* El investigador debe asegurar que el tema sea **viable, importante, novedoso y ético**.
+
+:::
+
+---
+
+## Antecedentes e Importancia
+
+Para elaborar una hipótesis significativa, es fundamental conocer el estado del arte.
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+* El primer paso es determinar lo que se sabe (o no) sobre el tema mediante una revisión exhaustiva y consulta con expertos.
+* Se deben identificar las **preguntas importantes que siguen sin respuesta**.
+* Esta sección justifica el estudio citando investigaciones pertinentes y señalando cómo los nuevos resultados resolverán incertidumbres o cambiarán la práctica clínica.
+
+:::
+
+---
+
+## Participantes en el Estudio
+
+La elección de la muestra implica dos decisiones estratégicas:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+1.  **Definición de la población:** Especificar los criterios de inclusión y exclusión.
+2.  **Reclutamiento:** Establecer cómo se obtendrá un número adecuado de personas de un subconjunto accesible.
+
+> **Ejemplo:** En un estudio sobre meditación, se pueden revisar expedientes electrónicos para identificar pacientes y controles tras la aprobación de un Comité de Ética.
+
+:::
+
+---
+
+## Variables del Estudio
+
+El diseño requiere definir con precisión qué se va a medir:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+* **Variable de Predicción:** La que se produce primero o es causal por razones biológicas.
+* **Variable de Valoración:** El resultado o efecto que se mide.
+* **Intervención:** En ensayos clínicos, es una variable de predicción manipulada (tratamiento o placebo).
+* **Variables de Confusión:** Otros factores que influyen en el resultado y pueden confundir la interpretación; se controlan mediante la aleatorización.
+
+:::
+
+---
+
+## Cuestiones Estadísticas
+
+Es imperativo desarrollar planes para el tamaño de la muestra y el análisis de datos.
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+* **Hipótesis de Investigación:** Una versión de la hipótesis de trabajo que permite probar la significación estadística.
+* **Tamaño de la Muestra:** Número de participantes necesarios para hallar una diferencia significativa con una probabilidad razonable (**Potencia**).
+* **Estudios Descriptivos:** No requieren hipótesis de significación; se enfocan en intervalos de confianza para medias o proporciones.
+
+:::
+
+---
+
+## Evaluación Formativa
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+Responde las siguientes preguntas basadas en los componentes detallados por Browner et al.
+:::
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+```{ojs}
+//| echo: false
+// Pregunta 1
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">1. ¿Cómo se denomina a la variable que se produce primero o que tiene más probabilidades de ser causal?</p>`
+viewof q1 = Inputs.radio(
+  ["Variable de valoración", "Variable de confusión", "Variable de predicción", "Variable descriptiva"], 
+  { value: null }
+)
+
+// Pregunta 2
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">2. ¿Cuál es el propósito principal de la sección de Antecedentes e Importancia?</p>`
+viewof q2 = Inputs.radio(
+  ["Calcular el tamaño de la muestra", "Justificar el estudio señalando incertidumbres", "Definir los criterios de exclusión"], 
+  { value: null }
+)
+
+// Pregunta 3
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.65em;">3. En estadística, ¿qué es la "potencia" de un estudio?</p>`
+viewof q3 = Inputs.radio(
+  ["La fuerza del tratamiento", "La probabilidad de hallar una diferencia significativa si existe", "El número total de variables medidas"], 
+  { value: null }
+)
+```
+
+:::
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Lógica de respuesta 1
+html`${q1 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 1...</div>` : 
+  q1 === "Variable de predicción" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - ¡Correcto!</b> Es la variable que precede o causa el efecto.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - Incorrecto.</b> La de valoración es el resultado; la de predicción es la causa probable.</div>`}`
+
+// Lógica de respuesta 2
+html`${q2 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 2...</div>` : 
+  q2 === "Justificar el estudio señalando incertidumbres" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - ¡Correcto!</b> Esta sección sintetiza lo conocido para justificar la investigación.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - Incorrecto.</b> Su función es contextualizar y justificar el valor científico del estudio.</div>`}`
+
+// Lógica de respuesta 3
+html`${q3 === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 3...</div>` : 
+  q3 === "La probabilidad de hallar una diferencia significativa si existe" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - ¡Correcto!</b> Es la probabilidad razonable de encontrar resultados positivos si realmente los hay.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - Incorrecto.</b> La potencia se refiere a la capacidad estadística de detectar diferencias reales.</div>`}`
+```
+:::
+
+:::
+
+:::
+
+<style>
+.observablehq--input {
+font-size: 0.7em !important;
+}
+.observablehq--input div {
+margin-bottom: 5px !important;
+line-height: 1.1 !important;
+}
+</style>
+
+---
+
+## Resumen de la Anatomía del Plan
+
+El éxito de la fase de planificación depende de la precisión en estos cuatro pilares:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+* **La Hipótesis:** Debe pasar de una preocupación general a un objetivo concreto, viable y ético.
+* **Antecedentes:** Justifican el estudio al identificar las incertidumbres que siguen sin respuesta en la literatura actual.
+* **Muestreo:** Requiere definir criterios de inclusión/exclusión claros y una estrategia de reclutamiento efectiva.
+* **Variables y Estadística:** Esencial distinguir entre predicción (causa) y valoración (resultado), asegurando una potencia adecuada para hallar diferencias significativas.
+
+
+::: {.callout-tip}
+## Conclusión para el Investigador
+Una hipótesis bien definida y fundamentada en antecedentes sólidos permite calcular el tamaño de muestra necesario para que los resultados tengan validez científica.
+:::
+
+:::

@@ -2,7 +2,12 @@
   {
     "listing": "/index.html",
     "items": [
-      "/capsulas/capsula1.html"
+      "/capsulas/capsula1.html",
+      "/capsulas/capsula2.html",
+      "/capsulas/capsula3.html",
+      "/capsulas/capsula4.html",
+      "/capsulas/capsula5.html",
+      "/capsulas/capsula6.html"
     ]
   }
 ]

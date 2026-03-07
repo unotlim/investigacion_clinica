@@ -15,6 +15,22 @@ website:
         menu:
           - href: capsulas/capsula1.qmd
             text: "Resumen de la Anatomía y Fisiología de la Investigación"
+      - text: "Anatomía"
+        menu:
+          - href: capsulas/capsula2.qmd
+            text: "Cinco Elementos"
+          - href: capsulas/capsula3.qmd
+            text: "Diseño del Estudio"
+      - text: "Fisiología"
+        menu:
+          - href: capsulas/capsula4.qmd
+            text: "Función del Diseño"
+          - href: capsulas/capsula5.qmd
+            text: "Inferencia Causal"
+      - text: "Evaluación"
+        menu:
+          - href: capsulas/capsula6.qmd
+            text: "Ejercicio"
 
 format:
   html:

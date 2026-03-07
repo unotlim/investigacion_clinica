@@ -1,0 +1,146 @@
+---
+title: "Anatomía de la Investigación: El Diseño del Estudio"
+subtitle: "Diseño de Investigaciones Clínicas"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    footer: "Basado en Browner et al. (2022)"
+---
+
+## Selección del Diseño
+
+No existe un diseño perfecto para todas las hipótesis de trabajo. La clave es determinar el tipo de diseño que mejor se adapte a la hipótesis y a los recursos disponibles.
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+* **Decisión Fundamental:** Elegir entre aplicar una intervención (ensayo clínico) o simplemente realizar mediciones (estudio observacional).
+* **El Estándar de Oro:** El ensayo ciego aleatorizado suele ser el más deseable para establecer causalidad.
+* **Viabilidad:** En muchas situaciones, los diseños observacionales son la única opción ética o práctica (ej. no se puede asignar aleatoriamente a alguien a fumar o dejar de tomar café).
+:::
+
+---
+
+## Diseños Observacionales Frecuentes
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+Los estudios observacionales son pilares de la investigación clínica cuando no intervenimos directamente.
+
+
+
+| Diseño | Característica Principal |
+|:---|:---|
+| **Transversal** | El grupo es analizado en un solo momento dado. |
+| **Cohortes** | Un grupo es identificado al inicio y seguido a lo largo del tiempo. |
+| **Casos y Controles** | Compara un grupo con el resultado (casos) vs. uno sin él (controles). |
+
+
+
+> **Nota:** Las cohortes pueden ser **prospectivas** (hacia el futuro) o **retrospectivas** (basadas en datos del pasado).
+
+:::
+
+---
+
+## Secuencia Típica de Investigación
+
+La investigación suele avanzar en etapas lógicas de complejidad y costo creciente:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+1.  **Estudios Descriptivos:** Exploran el terreno describiendo la distribución de salud y enfermedad (ej. ¿qué proporción de adultos mayores tiene disfunción cognitiva?).
+2.  **Estudios Analíticos:** Evalúan asociaciones para permitir inferencias sobre relaciones causa-efecto.
+3.  **Ensayos Clínicos:** El último paso para establecer los efectos de una intervención; suelen ser más difíciles, costosos y riesgosos.
+
+:::
+
+---
+
+## Evaluación Formativa
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+Responde las siguientes preguntas basadas en la taxonomía de diseños de Browner et al.
+:::
+
+::: {.columns}
+::: {.column width="60%"}
+::: {style="font-size: 0.55em; margin-top: 10px;"}
+```{ojs}
+//| echo: false
+// Pregunta 1
+html`<p style="font-weight: bold; margin-bottom: 2px;">1. ¿Qué diseño es ideal para estudiar variables de valoración poco frecuentes por su bajo costo?</p>`
+viewof q1 = Inputs.radio(
+  ["Ensayo Clínico", "Estudio de Cohortes", "Estudio de Casos y Controles"], 
+  { value: null }
+)
+
+// Pregunta 2
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">2. ¿En qué fase suelen producirse los ensayos clínicos?</p>`
+viewof q2 = Inputs.radio(
+  ["Fase inicial (exploratoria)", "Fase tardía (tras estudios observacionales)", "En cualquier momento sin orden previo"], 
+  { value: null}
+)
+
+// Pregunta 3
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">3. ¿Cómo se define un estudio de cohorte retrospectivo?</p>`
+viewof q3 = Inputs.radio(
+  ["Sigue a los participantes hacia el futuro", "Analiza información recopilada en el pasado", "Mide variables en un único punto del tiempo"], 
+  { value: null}
+)
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.6em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Feedback Q1
+html`${q1 === null ? html`<i>Esperando Q1...</i>` : q1 === "Estudio de Casos y Controles" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;"><b>Q1 Correcto:</b> Su idoneidad para eventos raros los hace atractivos.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;"><b>Q1 Incorrecto.</b></div>`}`
+
+// Feedback Q2
+html`${q2 === null ? html`<div style="margin-top:10px;"><i>Esperando Q2...</i></div>` : q2 === "Fase tardía (tras estudios observacionales)" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Correcto:</b> Surgen tras hallazgos observacionales.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Incorrecto.</b></div>`}`
+
+// Feedback Q3
+html`${q3 === null ? html`<div style="margin-top:10px;"><i>Esperando Q3...</i></div>` : q3 === "Analiza información recopilada en el pasado" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Correcto:</b> Utiliza registros previos.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Incorrecto.</b></div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+## Conclusión: La Frase Resumen
+
+Una descripción concisa de la hipótesis y el diseño aclara las ideas y orienta a los colegas.
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"}
+
+**Regla de Oro**: Si el estudio tiene dos fases, mencione el diseño de cada una.
+
+
+* **Ejemplo**: "Estudio transversal sobre consumo de cafeína, seguido de una cohorte prospectiva para evaluar deterioro cognitivo".
+
+::: {.callout-tip}
+
+El Éxito del Plan
+
+Aunque no hay diseños perfectos, un diseño bien elegido es aquel que maximiza la fiabilidad de la respuesta con los recursos disponibles.
+
+:::
+
+:::

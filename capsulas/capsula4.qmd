@@ -1,0 +1,139 @@
+---
+title: "Fisiología del Estudio: Cómo Funciona el Diseño"
+subtitle: "Diseño de Investigaciones Clínicas"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    footer: "Basado en Browner et al. (2022)"
+---
+
+## De la Hipótesis al Plan
+
+Transformar una **Hipótesis de Trabajo** en un **Plan del Estudio** es un ejercicio de equilibrio entre el rigor ideal y la viabilidad práctica.
+
+::: {style="font-size: 0.7em; margin-top: 20px;"}
+
+* **Muestra de participantes:** Dado que es imposible estudiar a toda la población diana, se debe seleccionar una muestra representativa que sea viable de alcanzar.
+* **Variables como sustitutos:** Los fenómenos de interés (como "función cognitiva normal") se operativizan mediante variables medibles (como "ausencia de diagnóstico en ficha clínica").
+* **El costo del realismo:** Cada elección que hace el estudio más eficiente (ej. usar cuestionarios autoinformados) introduce el riesgo de responder una pregunta ligeramente diferente a la original.
+
+:::
+
+
+---
+
+## Implementación y Validez Interna
+
+Incluso un plan perfecto puede fallar si la **implementación** no es rigurosa. La fidelidad del estudio real con respecto al plan determina la validez de los resultados.
+
+::: {style="font-size: 0.75em; margin-top: 20px;"}
+
+* **Muestra Real vs. Prevista:** Los diagnósticos incompletos, direcciones erróneas o la negativa de los pacientes a participar alteran la muestra final.
+* **Errores de Medición:** Formatos poco claros en cuestionarios pueden llevar a que los participantes omitan preguntas o marquen opciones equivocadas.
+* **Impacto:** Si la muestra y mediciones reales no representan fielmente lo previsto, se reduce la capacidad de extraer conclusiones válidas (**Validez Interna**).
+
+:::
+
+---
+
+## El Camino de la Inferencia
+
+Para generar conocimiento útil, el investigador debe recorrer dos procesos críticos de interpretación:
+
+::: {style="font-size: 0.8em; margin-top: 20px;"}
+
+1.  **Inferencia Interna:** ¿Qué tan bien representan los *resultados* del estudio real lo que se definió en el *plan*? (Amenazada por errores de implementación).
+2.  **Inferencia Externa:** ¿Qué tan bien se aplican las *conclusiones* del estudio a la *población diana* en el mundo real? (Amenazada por errores de diseño).
+
+:::
+
+> **Estrategia:** La planificación debe anticipar estos errores para minimizar las brechas entre la teoría y la práctica.
+
+---
+
+## Evaluación Formativa
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+Responde las siguientes preguntas sobre la fisiología de la investigación según Browner et al.
+:::
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Pregunta 1
+html`<p style="font-weight: bold; margin-bottom: 2px;">1. ¿Qué tipo de validez se ve principalmente afectada por errores en la implementación del estudio?</p>`
+viewof q1 = Inputs.radio(
+  ["Validez Externa", "Validez Interna", "Validez de Criterio"], 
+  { value: null }
+)
+
+// Pregunta 2
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">2. ¿Por qué el uso de cuestionarios autoinformados puede ser problemático?</p>`
+viewof q2 = Inputs.radio(
+  ["Es demasiado costoso", "Los participantes pueden no recordar con exactitud sus hábitos", "Requiere aprobación ética adicional"], 
+  { value: null}
+)
+
+// Pregunta 3
+html`<p style="font-weight: bold; margin-top: 10px; margin-bottom: 2px;">3. ¿Qué representa la brecha entre la Hipótesis de Trabajo y el Plan del Estudio?</p>`
+viewof q3 = Inputs.radio(
+  ["Un error de implementación", "Una elección para hacer el estudio viable y eficiente", "Un fallo en el análisis estadístico"], 
+  { value: null}
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.6em; margin-top: 10px;"}
+
+```{ojs}
+//| echo: false
+// Feedback Q1
+html`${q1 === null ? html`<i>Esperando Q1...</i>` : q1 === "Validez Interna" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px;"><b>Q1 Correcto:</b> La validez interna mide la fidelidad entre el plan y el estudio real.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px;"><b>Q1 Incorrecto.</b> Revise la relación entre implementación y ejecución.</div>`}`
+
+// Feedback Q2
+html`${q2 === null ? html`<div style="margin-top:10px;"><i>Esperando Q2...</i></div>` : q2 === "Los participantes pueden no recordar con exactitud sus hábitos" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Correcto:</b> La falta de exactitud en el recuerdo es una limitación común.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q2 Incorrecto.</b> Los cuestionarios son baratos, pero imprecisos.</div>`}`
+
+// Feedback Q3
+html`${q3 === null ? html`<div style="margin-top:10px;"><i>Esperando Q3...</i></div>` : q3 === "Una elección para hacer el estudio viable y eficiente" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Correcto:</b> El diseño implica ajustar la pregunta ideal a una realidad manejable.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 8px; border-radius: 5px; margin-top: 5px;"><b>Q3 Incorrecto.</b> Esa brecha ocurre en la fase de diseño.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+## Resumen del Proceso
+
+::: {.callout-importante}
+
+**El desafío del investigador**
+
+El objetivo final es reducir al mínimo las diferencias entre los tres niveles: la pregunta ideal, el plan diseñado y el estudio ejecutado.
+
+**Diseño**: Protege la validez externa seleccionando muestras y variables adecuadas.
+
+**Implementación**: Protege la validez interna mediante una ejecución rigurosa de las mediciones y el reclutamiento.
+
+:::

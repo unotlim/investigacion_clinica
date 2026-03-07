@@ -10,6 +10,15 @@ listing:
 
 Bienvenidos a este repositorio de cápsulas metodológicas basadas en el marco de Browner et al. (2022). Aquí exploramos cómo la **anatomía** (el diseño) sostiene la **fisiología** (la validez) de un estudio.
 
-Cita
+Cita:
 
 Browner, Warren, S. et al. Diseño de investigaciones clínicas. Available from: VitalSource Bookshelf, (5th Edition). Wolters Kluwer Health, 2022.
+
+Nota de autoría: 
+
+En la estructura pedagógica y redacción de los guiones de estas cápsulas se utilizó la inteligencia artificial Google Gemini como herramienta de apoyo para la síntesis de información y propuestas didácticas. El contenido final fue revisado y validado técnicamente por el autor.
+
+El código quarto fue desarrollado en:
+
+R Core Team (2025). _R: A Language and Environment for Statistical Computing_. R Foundation for Statistical
+  Computing, Vienna, Austria. <https://www.R-project.org/>.
